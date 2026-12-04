@@ -4,6 +4,10 @@ import {
 	faGraduationCap,
 	faHandHoldingHeart,
 	faPersonWalking,
+	faMedal,
+	faDharmachakra,
+	faPalette,
+	faBaseballBatBall,
 	faChevronDown,
 	faChevronUp,
 	faXmark,
@@ -22,6 +26,14 @@ import Csr5 from "@/public/image/csr/csr-5.jpg";
 import Interact1 from "@/public/image/interact/int-1.jpg";
 import Interact2 from "@/public/image/interact/int-2.jpg";
 import Interact3 from "@/public/image/interact/int-3.jpg";
+import Cert1 from "@/public/image/certificate/cert-1.jpg";
+import Sil1 from "@/public/image/sil/sil-1.jpg";
+import Paint1 from "@/public/image/painting/paint-1.JPG";
+import Paint2 from "@/public/image/painting/paint-2.JPG";
+import Cri1 from "@/public/image/cricket/cri-1.jpg";
+import Cri2 from "@/public/image/cricket/cri-2.jpg";
+import Cri3 from "@/public/image/cricket/cri-3.jpg";
+import Cri4 from "@/public/image/cricket/cri-4.JPG";
 
 function Wrapper({ children }) {
 	return (
@@ -100,13 +112,52 @@ export default function Education() {
 				],
 			},
 		],
+		2025: [
+			{
+				icon: faPalette,
+				title: "Participant - ArtScape 2025",
+				subtitle: "Actively participated in the ArtScape painting event organized by SLIIT Uni, Kurunegala Center",
+				date: "2025",
+				color: "from-pink-400 to-rose-600",
+				portrait: true,
+				photos: [
+					{ src: Paint1, caption: "Painting a coconut shell at ArtScape 2025" },
+					{ src: Paint2, caption: "With fellow participants at ArtScape 2025" },
+				],
+			},
+		],
 		2024: [
+			{
+				icon: faBaseballBatBall,
+				title: "Player - Annual Cricket Tournament 2024",
+				subtitle: "Played in the annual cricket tournament of SLIIT Uni, Kurunegala Center",
+				date: "2024",
+				color: "from-green-400 to-emerald-600",
+				photos: [
+					{ src: Cri1, caption: "Batting at the Annual Cricket Tournament 2024" },
+					{ src: Cri2, caption: "Team huddle on the field" },
+					{ src: Cri3, caption: "Cheering on the team" },
+					{ src: Cri4, caption: "With the players at the tournament" },
+				],
+			},
 			{
 				icon: faGraduationCap,
 				title: "Completed Foundation Certificate in IT",
 				subtitle: "Foundation Certificate in Information Technology (FCIT) - SLIIT City Uni",
 				date: "Nov 2024",
 				color: "from-yellow-400 to-orange-500",
+			},
+		],
+		2018: [
+			{
+				icon: faMedal,
+				title: "2nd Place - Cursive Writing, EXIMIOUS 2018",
+				subtitle: "Won second place in the cursive writing competition at EXIMIOUS 2018, the English Day competitions of St. Sylvester's College",
+				date: "2018",
+				color: "from-amber-400 to-yellow-600",
+				photos: [
+					{ src: Cert1, caption: "Receiving my certificate from the school principal at EXIMIOUS 2018" },
+				],
 			},
 		],
 		2017: [
@@ -129,6 +180,18 @@ export default function Education() {
 				color: "from-purple-400 to-pink-600",
 				photos: [
 					{ src: Interact2, caption: "At the Interact Club installation ceremony" },
+				],
+			},
+		],
+		2016: [
+			{
+				icon: faDharmachakra,
+				title: "Participant - Wesak Buddhist Perahera",
+				subtitle: "Actively participated in the Buddhist Perahera conducted by St. Sylvester's College to celebrate Wesak",
+				date: "2016",
+				color: "from-orange-400 to-red-500",
+				photos: [
+					{ src: Sil1, caption: "Taking part in the college Wesak Perahera" },
 				],
 			},
 		],
@@ -314,7 +377,9 @@ export default function Education() {
 																			i === 0 &&
 																			achievement.photos.length % 2 === 1
 																				? "col-span-2 aspect-video"
-																				: "aspect-[4/3]"
+																				: achievement.portrait
+																					? "aspect-[3/4]"
+																					: "aspect-[4/3]"
 																		}`}
 																		aria-label={`View photo: ${photo.caption}`}>
 																		<Image
@@ -366,7 +431,7 @@ export default function Education() {
 										<span>
 											{isExpanded
 												? `Show Less`
-												: `Show ${allAchievements.length - 4} More`}
+												: `Show ${allAchievements.length - 6} More`}
 										</span>
 										<FontAwesomeIcon
 											icon={
