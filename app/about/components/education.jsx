@@ -2,14 +2,22 @@ import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
 	faGraduationCap,
+	faHandHoldingHeart,
 	faChevronDown,
 	faChevronUp,
+	faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import Me4 from "@/public/image/me4.jpg";
 import Me5 from "@/public/image/me5.jpg";
 import Me6 from "@/public/image/me6.jpeg";
+import Csr1 from "@/public/image/csr/csr-1.jpeg";
+import Csr2 from "@/public/image/csr/csr-2.jpg";
+import Csr3 from "@/public/image/csr/csr-3.jpg";
+import Csr4 from "@/public/image/csr/csr-4.jpg";
+import Csr5 from "@/public/image/csr/csr-5.jpg";
 
 function Wrapper({ children }) {
 	return (
@@ -38,14 +46,23 @@ function Wrapper({ children }) {
 
 export default function Education() {
 	const [isExpanded, setIsExpanded] = useState(false);
+	const [activePhoto, setActivePhoto] = useState(null);
+
+	// Close the photo lightbox with the Escape key
+	useEffect(() => {
+		if (!activePhoto) return;
+		const onKey = (e) => e.key === "Escape" && setActivePhoto(null);
+		window.addEventListener("keydown", onKey);
+		return () => window.removeEventListener("keydown", onKey);
+	}, [activePhoto]);
 
 	const educationHistory = [
 		{
 			period: "Feb 2025 - Present",
-			institution: "Higher National Diploma in Information & Communication Technology (HNDICT)",
-			subtitle: "Currently Studying",
+			institution: "SLIIT Kandy Uni",
+			subtitle: "Higher National Diploma in Information & Communication Technology (HNDICT)",
 			description:
-				"Currently pursuing my Higher National Diploma in ICT, building on the foundation from my Foundation Certificate and deepening my expertise in software engineering and systems development.",
+				"Currently pursuing my Higher National Diploma in ICT, building on the foundation from my Foundation Certificate and deepening my expertise in software engineering and systems development. As part of the Professional Skills module, I led our team \"Helping Hands\" as group leader for CSR IT Day 2026 at Malagane Maha Vidyalaya, Wariyapola, where I conducted an interactive session on IoT and the Smart World and delivered the Vote of Thanks.",
 		},
 		{
 			period: "Feb 2024 - Nov 2024",
@@ -63,6 +80,22 @@ export default function Education() {
 		},
 	];
 	const achievementsByYear = {
+		2026: [
+			{
+				icon: faHandHoldingHeart,
+				title: "Group Leader - CSR IT Day 2026",
+				subtitle: "Led team Helping Hands at Malagane Maha Vidyalaya, Wariyapola, and conducted an interactive session on IoT & the Smart World (smart homes, smart cities and a quiz). Professional Skills Module - SLIIT Kandy Uni",
+				date: "Oct 2026",
+				color: "from-sky-400 to-blue-600",
+				photos: [
+					{ src: Csr1, caption: "Team Helping Hands" },
+					{ src: Csr2, caption: "My session on IoT & the Smart World" },
+					{ src: Csr3, caption: "Interactive IoT & Smart World session" },
+					{ src: Csr4, caption: "Distributing gifts to the school children" },
+					{ src: Csr5, caption: "Delivering the Vote of Thanks" },
+				],
+			},
+		],
 		2024: [
 			{
 				icon: faGraduationCap,
@@ -238,6 +271,37 @@ export default function Education() {
 															</div>
 														</div>
 													</div>
+													{achievement.photos && (
+														<div className="grid grid-cols-5 gap-2 mt-4">
+															{achievement.photos.map(
+																(photo, i) => (
+																	<button
+																		key={i}
+																		type="button"
+																		onClick={() =>
+																			setActivePhoto(
+																				photo,
+																			)
+																		}
+																		className="relative aspect-square overflow-hidden rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+																		aria-label={`View photo: ${photo.caption}`}>
+																		<Image
+																			src={
+																				photo.src
+																			}
+																			alt={
+																				photo.caption
+																			}
+																			fill
+																			sizes="(max-width: 768px) 20vw, 10vw"
+																			placeholder="blur"
+																			className="object-cover hover:scale-110 transition-transform duration-300"
+																		/>
+																	</button>
+																),
+															)}
+														</div>
+													)}
 												</div>
 											</motion.div>
 										),
@@ -282,6 +346,53 @@ export default function Education() {
 					</motion.div>
 				</div>
 			</section>
+
+			{/* Photo lightbox (portalled to body so it covers the whole viewport) */}
+			{typeof document !== "undefined" &&
+				createPortal(
+					<AnimatePresence>
+						{activePhoto && (
+							<motion.div
+								className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								exit={{ opacity: 0 }}
+								onClick={() => setActivePhoto(null)}
+								role="dialog"
+								aria-modal="true"
+								aria-label={activePhoto.caption}>
+								<button
+									type="button"
+									onClick={() => setActivePhoto(null)}
+									className="absolute top-4 right-4 text-white p-2"
+									aria-label="Close photo">
+									<FontAwesomeIcon
+										icon={faXmark}
+										className="h-6 w-6"
+									/>
+								</button>
+								<motion.figure
+									className="max-w-4xl w-full"
+									initial={{ scale: 0.95 }}
+									animate={{ scale: 1 }}
+									exit={{ scale: 0.95 }}
+									onClick={(e) => e.stopPropagation()}>
+									<Image
+										src={activePhoto.src}
+										alt={activePhoto.caption}
+										placeholder="blur"
+										sizes="(max-width: 896px) 100vw, 896px"
+										className="w-full h-auto rounded-lg"
+									/>
+									<figcaption className="text-white text-center mt-3">
+										{activePhoto.caption}
+									</figcaption>
+								</motion.figure>
+							</motion.div>
+						)}
+					</AnimatePresence>,
+					document.body,
+				)}
 		</Wrapper>
 	);
 }
