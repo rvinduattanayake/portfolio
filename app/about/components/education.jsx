@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
 	faGraduationCap,
 	faHandHoldingHeart,
+	faPersonWalking,
 	faChevronDown,
 	faChevronUp,
 	faXmark,
@@ -18,6 +19,9 @@ import Csr2 from "@/public/image/csr/csr-2.jpg";
 import Csr3 from "@/public/image/csr/csr-3.jpg";
 import Csr4 from "@/public/image/csr/csr-4.jpg";
 import Csr5 from "@/public/image/csr/csr-5.jpg";
+import Interact1 from "@/public/image/interact/int-1.jpg";
+import Interact2 from "@/public/image/interact/int-2.jpg";
+import Interact3 from "@/public/image/interact/int-3.jpg";
 
 function Wrapper({ children }) {
 	return (
@@ -58,15 +62,15 @@ export default function Education() {
 
 	const educationHistory = [
 		{
-			period: "Feb 2025 - Present",
-			institution: "SLIIT Kandy Uni",
-			subtitle: "Higher National Diploma in Information & Communication Technology (HNDICT)",
+			period: "Feb 2025 - Nov 2026",
+			institution: "SLIIT City Uni",
+			subtitle: "Higher Diploma in Information Technology (HDIT)",
 			description:
-				"Currently pursuing my Higher National Diploma in ICT, building on the foundation from my Foundation Certificate and deepening my expertise in software engineering and systems development. As part of the Professional Skills module, I led our team \"Helping Hands\" as group leader for CSR IT Day 2026 at Malagane Maha Vidyalaya, Wariyapola, where I conducted an interactive session on IoT and the Smart World and delivered the Vote of Thanks.",
+				"Completed my Higher Diploma in Information Technology, building on the foundation from my Foundation Certificate and deepening my expertise in software engineering and systems development. As part of the Professional Skills module, I led our team \"Helping Hands\" as group leader for CSR IT Day 2026 at Malagane Maha Vidyalaya, Wariyapola, where I conducted an interactive session on IoT and the Smart World.",
 		},
 		{
 			period: "Feb 2024 - Nov 2024",
-			institution: "SLIIT City University",
+			institution: "SLIIT City Uni",
 			subtitle: "Foundation Certificate in Information Technology (FCIT)",
 			description:
 				"Completed the Foundation Certificate in Information Technology (FCIT), covering Mathematics, Computer Systems, Programming, Application Software Development, Systems Analysis and Design, Project Management, and Academic & English Communication.",
@@ -84,7 +88,7 @@ export default function Education() {
 			{
 				icon: faHandHoldingHeart,
 				title: "Group Leader - CSR IT Day 2026",
-				subtitle: "Led team Helping Hands at Malagane Maha Vidyalaya, Wariyapola, and conducted an interactive session on IoT & the Smart World (smart homes, smart cities and a quiz). Professional Skills Module - SLIIT Kandy Uni",
+				subtitle: "Led team Helping Hands at Malagane Maha Vidyalaya, Wariyapola, and conducted an interactive session on IoT & the Smart World (smart homes, smart cities and a quiz). Professional Skills Module - SLIIT City Uni",
 				date: "Oct 2026",
 				color: "from-sky-400 to-blue-600",
 				photos: [
@@ -100,9 +104,32 @@ export default function Education() {
 			{
 				icon: faGraduationCap,
 				title: "Completed Foundation Certificate in IT",
-				subtitle: "Foundation Certificate in Information Technology (FCIT) - SLIIT City University",
+				subtitle: "Foundation Certificate in Information Technology (FCIT) - SLIIT City Uni",
 				date: "Nov 2024",
 				color: "from-yellow-400 to-orange-500",
+			},
+		],
+		2017: [
+			{
+				icon: faPersonWalking,
+				title: "Participant - Walk of Fame 2017",
+				subtitle: "Took part in the Walk of Fame organized by the Interact Club of St. Sylvester's College, sponsored by the Rotary Club of Kandy",
+				date: "2017",
+				color: "from-emerald-400 to-teal-600",
+				photos: [
+					{ src: Interact1, caption: "Carrying the Interact Club banner at the Walk of Fame 2017" },
+					{ src: Interact3, caption: "Walking with fellow Interactors at the Walk of Fame 2017" },
+				],
+			},
+			{
+				icon: faHandHoldingHeart,
+				title: "Participant - Interact Club Installation Ceremony",
+				subtitle: "Actively participated in the installation ceremony of the Interact Club of St. Sylvester's College",
+				date: "2017",
+				color: "from-purple-400 to-pink-600",
+				photos: [
+					{ src: Interact2, caption: "At the Interact Club installation ceremony" },
+				],
 			},
 		],
 	};
@@ -272,7 +299,7 @@ export default function Education() {
 														</div>
 													</div>
 													{achievement.photos && (
-														<div className="grid grid-cols-5 gap-2 mt-4">
+														<div className="grid grid-cols-2 gap-3 mt-4">
 															{achievement.photos.map(
 																(photo, i) => (
 																	<button
@@ -283,7 +310,12 @@ export default function Education() {
 																				photo,
 																			)
 																		}
-																		className="relative aspect-square overflow-hidden rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+																		className={`relative overflow-hidden rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+																			i === 0 &&
+																			achievement.photos.length % 2 === 1
+																				? "col-span-2 aspect-video"
+																				: "aspect-[4/3]"
+																		}`}
 																		aria-label={`View photo: ${photo.caption}`}>
 																		<Image
 																			src={
@@ -293,7 +325,12 @@ export default function Education() {
 																				photo.caption
 																			}
 																			fill
-																			sizes="(max-width: 768px) 20vw, 10vw"
+																			sizes={
+																				i === 0 &&
+																				achievement.photos.length % 2 === 1
+																					? "(max-width: 768px) 100vw, 50vw"
+																					: "(max-width: 768px) 50vw, 25vw"
+																			}
 																			placeholder="blur"
 																			className="object-cover hover:scale-110 transition-transform duration-300"
 																		/>
