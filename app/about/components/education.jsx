@@ -34,6 +34,10 @@ import Cri1 from "@/public/image/cricket/cri-1.jpg";
 import Cri2 from "@/public/image/cricket/cri-2.jpg";
 import Cri3 from "@/public/image/cricket/cri-3.jpg";
 import Cri4 from "@/public/image/cricket/cri-4.JPG";
+import Cri5 from "@/public/image/cricket/cri-5.JPEG";
+import Cri6 from "@/public/image/cricket/cri-6.JPEG";
+import Cri7 from "@/public/image/cricket/cri-7.jpeg";
+import Cri8 from "@/public/image/cricket/cri-8.jpeg";
 
 function Wrapper({ children }) {
 	return (
@@ -111,6 +115,17 @@ export default function Education() {
 					{ src: Csr5, caption: "Delivering the Vote of Thanks" },
 				],
 			},
+			{
+				icon: faBaseballBatBall,
+				title: "Player - SLIIT Freshers Cricket Tournament 2026",
+				subtitle: "Played for our team Kandy Strikers in the SLIIT Freshers Cricket Tournament 2026, organized by SLIIT Kandy Uni",
+				date: "2026",
+				color: "from-green-400 to-emerald-600",
+				photos: [
+					{ src: Cri7, caption: "Batting out in the field at the Freshers Cricket Tournament 2026" },
+					{ src: Cri8, caption: "Our team, Kandy Strikers" },
+				],
+			},
 		],
 		2025: [
 			{
@@ -123,6 +138,17 @@ export default function Education() {
 				photos: [
 					{ src: Paint1, caption: "Painting a coconut shell at ArtScape 2025" },
 					{ src: Paint2, caption: "With fellow participants at ArtScape 2025" },
+				],
+			},
+			{
+				icon: faBaseballBatBall,
+				title: "Player - Annual Cricket Tournament 2025",
+				subtitle: "Played in the annual cricket tournament of SLIIT Uni, Kurunegala Center",
+				date: "2025",
+				color: "from-green-400 to-emerald-600",
+				photos: [
+					{ src: Cri5, caption: "Batting at the Annual Cricket Tournament 2025" },
+					{ src: Cri6, caption: "Fielding behind the batsman at the Annual Cricket Tournament 2025" },
 				],
 			},
 		],
