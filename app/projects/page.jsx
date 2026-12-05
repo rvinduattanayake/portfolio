@@ -17,6 +17,7 @@ import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
 
 const category = {
 	1: "Web Development",
+	3: "Research & Data Analysis",
 };
 
 export default function Page() {
