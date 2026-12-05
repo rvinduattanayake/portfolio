@@ -38,6 +38,16 @@ import Cri5 from "@/public/image/cricket/cri-5.JPEG";
 import Cri6 from "@/public/image/cricket/cri-6.JPEG";
 import Cri7 from "@/public/image/cricket/cri-7.jpeg";
 import Cri8 from "@/public/image/cricket/cri-8.jpeg";
+import Cric1 from "@/public/image/cricket/cric-1.jpg";
+import Cric2 from "@/public/image/cricket/cric-2.jpg";
+import Cric3 from "@/public/image/cricket/cric-3.jpg";
+import Cric4 from "@/public/image/cricket/cric-4.jpg";
+import C1 from "@/public/image/cricket/c-1.jpg";
+import C2 from "@/public/image/cricket/c-2.jpg";
+import C3 from "@/public/image/cricket/c-3.jpg";
+import C4 from "@/public/image/cricket/c-4.jpg";
+import C5 from "@/public/image/cricket/c-5.jpg";
+import C6 from "@/public/image/cricket/c-6.jpg";
 
 function Wrapper({ children }) {
 	return (
@@ -154,6 +164,13 @@ export default function Education() {
 		],
 		2024: [
 			{
+				icon: faGraduationCap,
+				title: "Completed Foundation Certificate in IT",
+				subtitle: "Foundation Certificate in Information Technology (FCIT) - SLIIT City Uni",
+				date: "Nov 2024",
+				color: "from-yellow-400 to-orange-500",
+			},
+			{
 				icon: faBaseballBatBall,
 				title: "Player - Annual Cricket Tournament 2024",
 				subtitle: "Played in the annual cricket tournament of SLIIT Uni, Kurunegala Center",
@@ -166,12 +183,26 @@ export default function Education() {
 					{ src: Cri4, caption: "With the players at the tournament" },
 				],
 			},
+		],
+		2023: [
 			{
-				icon: faGraduationCap,
-				title: "Completed Foundation Certificate in IT",
-				subtitle: "Foundation Certificate in Information Technology (FCIT) - SLIIT City Uni",
-				date: "Nov 2024",
-				color: "from-yellow-400 to-orange-500",
+				icon: faBaseballBatBall,
+				title: "Player - BLAZE Battle 2023",
+				subtitle: "Played in the BLAZE Battle 2023 cricket tournament organized by SLIIT Uni, Kandy Center, where I both batted and bowled",
+				date: "2023",
+				color: "from-orange-400 to-amber-600",
+				photos: [
+					{ src: Cric1, caption: "Batting at BLAZE Battle 2023" },
+					{ src: Cric2, caption: "Batting at BLAZE Battle 2023" },
+					{ src: Cric3, caption: "With my batting partner at BLAZE Battle 2023" },
+					{ src: Cric4, caption: "With my batting partner at BLAZE Battle 2023" },
+					{ src: C1, caption: "Bowling at BLAZE Battle 2023", portrait: true },
+					{ src: C2, caption: "Bowling at BLAZE Battle 2023", portrait: true },
+					{ src: C3, caption: "Bowling at BLAZE Battle 2023", portrait: true },
+					{ src: C4, caption: "Bowling at BLAZE Battle 2023", portrait: true },
+					{ src: C5, caption: "Bowling at BLAZE Battle 2023", portrait: true },
+					{ src: C6, caption: "Bowling at BLAZE Battle 2023", portrait: true },
+				],
 			},
 		],
 		2018: [
@@ -403,7 +434,7 @@ export default function Education() {
 																			i === 0 &&
 																			achievement.photos.length % 2 === 1
 																				? "col-span-2 aspect-video"
-																				: achievement.portrait
+																				: (photo.portrait ?? achievement.portrait)
 																					? "aspect-[3/4]"
 																					: "aspect-[4/3]"
 																		}`}
