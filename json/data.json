@@ -2,6 +2,40 @@
   "Projects": [
     {
       "show": true,
+      "title": "Diet, Physical Activity & Academic Performance",
+      "desc": [
+        "An individual mini research project for the Probability and Statistics module, exploring how dietary habits and physical activity relate to the academic performance of SCU students. I designed an online questionnaire in Google Forms and collected primary data from 30 students on their eating patterns, water intake, exercise habits and self-rated academic performance.",
+        "I analysed the data in RStudio, using descriptive statistics (mean, median, mode, range, variance and standard deviation) with frequency tables, bar charts and pie charts, and tested hypotheses with a one-sample t-test and a chi-square test of independence.",
+        "Overall findings: most students rated their academic performance as good (17 of 29), and most kept moderately healthy habits. 21 of 30 ate balanced meals often or sometimes and 22 of 30 ate fruit and vegetables daily, yet half ate fast food three or more times a week. Physical activity was modest: 16 of 30 exercised once or twice a week, 8 never exercised, and most sessions lasted under 30 minutes.",
+        "Activity and grades moved together. Only 3 of the 8 students who never exercised rated their performance as good or excellent, compared with 12 of 16 who exercised once or twice a week and all 6 who exercised more often. Students also linked lifestyle to study: 20 of 29 agreed that a poor diet hurts their concentration, and 19 of 30 agreed that physical activity helps them manage study stress.",
+        "Conclusion: healthy lifestyle habits, including a balanced diet, enough water and regular exercise, were associated with better academic performance, better concentration and lower stress among SCU students. The study recommends promoting nutritious meals, regular physical activity and awareness of healthy habits on campus, while noting its limits: a small sample of 30 and self-reported answers."
+      ],
+      "year": "2026",
+      "preview": "",
+      "code": "",
+      "thumbnail": "/image/projects/research/research-thumbnail.jpg",
+      "images": [
+        "/image/projects/research/activity-vs-performance.jpg",
+        "/image/projects/research/stress-management.jpg",
+        "/image/projects/research/poor-diet-concentration.jpg",
+        "/image/projects/research/academic-performance.jpg",
+        "/image/projects/research/healthy-eating.jpg"
+      ],
+      "tech": [
+        "R",
+        "RStudio",
+        "Google Forms",
+        "Descriptive Statistics",
+        "One-Sample T-Test",
+        "Chi-Square Test"
+      ],
+      "slug": "diet-activity-academic-performance",
+      "category": [
+        3
+      ]
+    },
+    {
+      "show": true,
       "title": "Outfit Clothing",
       "desc": [
         "A PHP + MySQL e-commerce web application for an online clothing store, built to run on XAMPP (Apache + MySQL). Developed for the Web Application Module, the site lets shoppers browse Men, Women, Kids, and Accessories categories, search for products, and manage a cart and account.",
