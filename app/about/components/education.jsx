@@ -74,8 +74,164 @@ function Wrapper({ children }) {
 	);
 }
 
-export default function Education() {
+// Year-grouped list of cards with optional photos, collapsed to the first 6 entries
+function TimelineList({ items, onPhotoClick }) {
 	const [isExpanded, setIsExpanded] = useState(false);
+	const visible = isExpanded ? items : items.slice(0, 6);
+	const hasMore = items.length > 6;
+
+	return (
+		<div className="relative">
+			<div className="space-y-4">
+				{/* Show visible achievements */}
+				<AnimatePresence>
+					{visible.map(
+						(achievement, index) => (
+							<motion.div
+								key={`${achievement.year}-${index}`}
+								className="group"
+								initial={{ opacity: 0, y: 20 }}
+								animate={{ opacity: 1, y: 0 }}
+								exit={{ opacity: 0, y: -20 }}
+								transition={{
+									duration: 0.5,
+									delay: index * 0.05,
+								}}>
+								{/* Year indicator for the first entry of each year */}
+								{index === 0 ||
+								visible[index - 1]
+									?.year !==
+									achievement.year ? (
+									<div className="flex items-center gap-3 mb-3 mt-2">
+										<div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
+											<span className="text-xs font-bold text-gray-600">
+												{
+													achievement.year
+												}
+											</span>
+										</div>
+										<div className="flex-1 h-px bg-gradient-to-r from-gray-300 to-transparent"></div>
+									</div>
+								) : null}
+
+								{/* Glassmorphism card with monochrome to color effect */}
+								<div className="bg-white/20 backdrop-blur-md border border-white/30 rounded-2xl p-4 shadow-lg hover:bg-white/30 transition-all duration-300 hover:shadow-xl grayscale hover:grayscale-0">
+									<div className="flex items-center gap-4">
+										<div
+											className={`aspect-square w-10 rounded-full bg-gradient-to-r ${achievement.color} flex items-center justify-center text-primary-foreground transition-all duration-300`}>
+											<FontAwesomeIcon
+												icon={
+													achievement.icon
+												}
+												className="text-white h-5 w-5"
+											/>
+										</div>
+										<div>
+											<h3 className="font-medium">
+												{
+													achievement.title
+												}
+											</h3>
+											<p className="text-sm">
+												{
+													achievement.subtitle
+												}
+											</p>
+											<div className="text-xs text-gray-500 mt-1">
+												{
+													achievement.date
+												}
+											</div>
+										</div>
+									</div>
+									{achievement.photos && (
+										<div className="grid grid-cols-2 gap-3 mt-4">
+											{achievement.photos.map(
+												(photo, i) => (
+													<button
+														key={i}
+														type="button"
+														onClick={() =>
+															onPhotoClick(
+																photo,
+															)
+														}
+														className={`relative overflow-hidden rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+															i === 0 &&
+															achievement.photos.length % 2 === 1
+																? "col-span-2 aspect-video"
+																: (photo.portrait ?? achievement.portrait)
+																	? "aspect-[3/4]"
+																	: "aspect-[4/3]"
+														}`}
+														aria-label={`View photo: ${photo.caption}`}>
+														<Image
+															src={
+																photo.src
+															}
+															alt={
+																photo.caption
+															}
+															fill
+															sizes={
+																i === 0 &&
+																achievement.photos.length % 2 === 1
+																	? "(max-width: 768px) 100vw, 50vw"
+																	: "(max-width: 768px) 50vw, 25vw"
+															}
+															placeholder="blur"
+															className="object-cover hover:scale-110 transition-transform duration-300"
+														/>
+													</button>
+												),
+											)}
+										</div>
+									)}
+								</div>
+							</motion.div>
+						),
+					)}
+				</AnimatePresence>
+			</div>
+
+			{/* Transparent bottom overlay when not expanded */}
+			{!isExpanded && hasMore && (
+				<div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-stale-300 via-stale/70 to-transparent pointer-events-none"></div>
+			)}
+
+			{/* Expand/Collapse Button */}
+			{hasMore && (
+				<motion.div
+					className="flex justify-center mt-6"
+					initial={{ opacity: 0 }}
+					animate={{ opacity: 1 }}
+					transition={{ delay: 0.5 }}>
+					<button
+						onClick={() =>
+							setIsExpanded(!isExpanded)
+						}
+						className="flex items-center gap-2 px-6 py-3 bg-white/30 backdrop-blur-md border border-white/40 rounded-full hover:bg-white/40 transition-all duration-300 text-sm font-medium shadow-lg hover:shadow-xl">
+						<span>
+							{isExpanded
+								? `Show Less`
+								: `Show ${items.length - 6} More`}
+						</span>
+						<FontAwesomeIcon
+							icon={
+								isExpanded
+									? faChevronUp
+									: faChevronDown
+							}
+							className="h-3 w-3 transition-transform duration-300"
+						/>
+					</button>
+				</motion.div>
+			)}
+		</div>
+	);
+}
+
+export default function Education() {
 	const [activePhoto, setActivePhoto] = useState(null);
 
 	// Close the photo lightbox with the Escape key
@@ -127,6 +283,7 @@ export default function Education() {
 			},
 			{
 				icon: faBaseballBatBall,
+				activity: true,
 				title: "Player - SLIIT Freshers Cricket Tournament 2026",
 				subtitle: "Played for our team Kandy Strikers in the SLIIT Freshers Cricket Tournament 2026, organized by SLIIT Kandy Uni",
 				date: "2026",
@@ -140,6 +297,7 @@ export default function Education() {
 		2025: [
 			{
 				icon: faPalette,
+				activity: true,
 				title: "Participant - ArtScape 2025",
 				subtitle: "Actively participated in the ArtScape painting event organized by SLIIT Uni, Kurunegala Center",
 				date: "2025",
@@ -152,6 +310,7 @@ export default function Education() {
 			},
 			{
 				icon: faBaseballBatBall,
+				activity: true,
 				title: "Player - Annual Cricket Tournament 2025",
 				subtitle: "Played in the annual cricket tournament of SLIIT Uni, Kurunegala Center",
 				date: "2025",
@@ -172,6 +331,7 @@ export default function Education() {
 			},
 			{
 				icon: faBaseballBatBall,
+				activity: true,
 				title: "Player - Annual Cricket Tournament 2024",
 				subtitle: "Played in the annual cricket tournament of SLIIT Uni, Kurunegala Center",
 				date: "2024",
@@ -187,6 +347,7 @@ export default function Education() {
 		2023: [
 			{
 				icon: faBaseballBatBall,
+				activity: true,
 				title: "Player - BLAZE Battle 2023",
 				subtitle: "Played in the BLAZE Battle 2023 cricket tournament organized by SLIIT Uni, Kandy Center, where I both batted and bowled",
 				date: "2023",
@@ -220,6 +381,7 @@ export default function Education() {
 		2017: [
 			{
 				icon: faPersonWalking,
+				activity: true,
 				title: "Participant - Walk of Fame 2017",
 				subtitle: "Took part in the Walk of Fame organized by the Interact Club of St. Sylvester's College, sponsored by the Rotary Club of Kandy",
 				date: "2017",
@@ -231,6 +393,7 @@ export default function Education() {
 			},
 			{
 				icon: faHandHoldingHeart,
+				activity: true,
 				title: "Participant - Interact Club Installation Ceremony",
 				subtitle: "Actively participated in the installation ceremony of the Interact Club of St. Sylvester's College",
 				date: "2017",
@@ -243,6 +406,7 @@ export default function Education() {
 		2016: [
 			{
 				icon: faDharmachakra,
+				activity: true,
 				title: "Participant - Wesak Buddhist Perahera",
 				subtitle: "Actively participated in the Buddhist Perahera conducted by St. Sylvester's College to celebrate Wesak",
 				date: "2016",
@@ -254,17 +418,14 @@ export default function Education() {
 		],
 	};
 
-	// Flatten all achievements into a single array for easier limiting
-	const allAchievements = Object.entries(achievementsByYear)
+	// Flatten into one array, newest year first, then split into the two lists
+	const allEntries = Object.entries(achievementsByYear)
 		.sort(([a], [b]) => parseInt(b) - parseInt(a))
-		.flatMap(([year, achievements]) =>
-			achievements.map((achievement) => ({ ...achievement, year }))
+		.flatMap(([year, entries]) =>
+			entries.map((entry) => ({ ...entry, year }))
 		);
-
-	const visibleAchievements = isExpanded
-		? allAchievements
-		: allAchievements.slice(0, 6);
-	const hasMoreAchievements = allAchievements.length > 6;
+	const achievements = allEntries.filter((entry) => !entry.activity);
+	const activities = allEntries.filter((entry) => entry.activity);
 
 	return (
 		<Wrapper>
@@ -354,154 +515,21 @@ export default function Education() {
 							Some of my achievements during my study.
 						</p>
 
-						{/* Achievements Container with transparent bottom effect */}
-						<div className="relative">
-							<div className="space-y-4">
-								{/* Show visible achievements */}
-								<AnimatePresence>
-									{visibleAchievements.map(
-										(achievement, index) => (
-											<motion.div
-												key={`${achievement.year}-${index}`}
-												className="group"
-												initial={{ opacity: 0, y: 20 }}
-												animate={{ opacity: 1, y: 0 }}
-												exit={{ opacity: 0, y: -20 }}
-												transition={{
-													duration: 0.5,
-													delay: index * 0.05,
-												}}>
-												{/* Year indicator for first achievement of each year */}
-												{index === 0 ||
-												visibleAchievements[index - 1]
-													?.year !==
-													achievement.year ? (
-													<div className="flex items-center gap-3 mb-3 mt-2">
-														<div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
-															<span className="text-xs font-bold text-gray-600">
-																{
-																	achievement.year
-																}
-															</span>
-														</div>
-														<div className="flex-1 h-px bg-gradient-to-r from-gray-300 to-transparent"></div>
-													</div>
-												) : null}
+							<TimelineList
+								items={achievements}
+								onPhotoClick={setActivePhoto}
+							/>
 
-												{/* Glassmorphism achievement card with monochrome to color effect */}
-												<div className="bg-white/20 backdrop-blur-md border border-white/30 rounded-2xl p-4 shadow-lg hover:bg-white/30 transition-all duration-300 hover:shadow-xl grayscale hover:grayscale-0">
-													<div className="flex items-center gap-4">
-														<div
-															className={`aspect-square w-10 rounded-full bg-gradient-to-r ${achievement.color} flex items-center justify-center text-primary-foreground transition-all duration-300`}>
-															<FontAwesomeIcon
-																icon={
-																	achievement.icon
-																}
-																className="text-white h-5 w-5"
-															/>
-														</div>
-														<div>
-															<h3 className="font-medium">
-																{
-																	achievement.title
-																}
-															</h3>
-															<p className="text-sm">
-																{
-																	achievement.subtitle
-																}
-															</p>
-															<div className="text-xs text-gray-500 mt-1">
-																{
-																	achievement.date
-																}
-															</div>
-														</div>
-													</div>
-													{achievement.photos && (
-														<div className="grid grid-cols-2 gap-3 mt-4">
-															{achievement.photos.map(
-																(photo, i) => (
-																	<button
-																		key={i}
-																		type="button"
-																		onClick={() =>
-																			setActivePhoto(
-																				photo,
-																			)
-																		}
-																		className={`relative overflow-hidden rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-																			i === 0 &&
-																			achievement.photos.length % 2 === 1
-																				? "col-span-2 aspect-video"
-																				: (photo.portrait ?? achievement.portrait)
-																					? "aspect-[3/4]"
-																					: "aspect-[4/3]"
-																		}`}
-																		aria-label={`View photo: ${photo.caption}`}>
-																		<Image
-																			src={
-																				photo.src
-																			}
-																			alt={
-																				photo.caption
-																			}
-																			fill
-																			sizes={
-																				i === 0 &&
-																				achievement.photos.length % 2 === 1
-																					? "(max-width: 768px) 100vw, 50vw"
-																					: "(max-width: 768px) 50vw, 25vw"
-																			}
-																			placeholder="blur"
-																			className="object-cover hover:scale-110 transition-transform duration-300"
-																		/>
-																	</button>
-																),
-															)}
-														</div>
-													)}
-												</div>
-											</motion.div>
-										),
-									)}
-								</AnimatePresence>
-							</div>
-
-							{/* Transparent bottom overlay when not expanded */}
-							{!isExpanded && hasMoreAchievements && (
-								<div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-stale-300 via-stale/70 to-transparent pointer-events-none"></div>
-							)}
-
-							{/* Expand/Collapse Button */}
-							{hasMoreAchievements && (
-								<motion.div
-									className="flex justify-center mt-6"
-									initial={{ opacity: 0 }}
-									animate={{ opacity: 1 }}
-									transition={{ delay: 0.5 }}>
-									<button
-										onClick={() =>
-											setIsExpanded(!isExpanded)
-										}
-										className="flex items-center gap-2 px-6 py-3 bg-white/30 backdrop-blur-md border border-white/40 rounded-full hover:bg-white/40 transition-all duration-300 text-sm font-medium shadow-lg hover:shadow-xl">
-										<span>
-											{isExpanded
-												? `Show Less`
-												: `Show ${allAchievements.length - 6} More`}
-										</span>
-										<FontAwesomeIcon
-											icon={
-												isExpanded
-													? faChevronUp
-													: faChevronDown
-											}
-											className="h-3 w-3 transition-transform duration-300"
-										/>
-									</button>
-								</motion.div>
-							)}
-						</div>
+							<h2 className="font-semibold text-xl mt-12">
+								Extra-Curricular Activities
+							</h2>
+							<p className="text-md font-normal mb-3 md:mb-6">
+								Sports, clubs and events I took part in beyond my studies.
+							</p>
+							<TimelineList
+								items={activities}
+								onPhotoClick={setActivePhoto}
+							/>
 					</motion.div>
 				</div>
 			</section>
