@@ -2,6 +2,33 @@
   "Projects": [
     {
       "show": true,
+      "title": "Walawwa Rockside Customer Information Security System",
+      "desc": [
+        "A group project for the Computer Security module at SLIIT City Uni. Our team carried out an authorized security assessment of Walawwa Rockside, a local hotel, and proposed improvements to protect its systems and customer data.",
+        "My part was customer information protection. I found that customer records, including names, client IDs and NIC numbers, were kept in an Excel file with no access control or encryption, which put them at risk of unauthorized access, accidental disclosure and modification. I proposed replacing it with centralized secure storage, authenticated role-based access, and encryption with controlled sharing.",
+        "To demonstrate the proposal, we built the Customer Information Security System, a web app tested with dummy data. Admins and receptionists sign in with their own accounts and see only what their role allows. Customer phone numbers are encrypted with AES-256-GCM and masked for receptionists, and every reveal is recorded.",
+        "The system keeps an audit log of every sign-in, change, phone reveal and export, which admins can filter and export as CSV. It blocks repeated failed logins, signs staff out automatically after 15 minutes of inactivity, and uses CSRF protection and security headers. It also passes accessibility checks (WCAG 2.2 AA, no axe violations) and scores 98–100 in Lighthouse."
+      ],
+      "year": "2026",
+      "preview": "",
+      "code": "https://github.com/rvinduattanayake/hotel_security",
+      "thumbnail": "/image/projects/web/walawwa-rockside/walawwa-thumbnail.jpg",
+      "images": [],
+      "tech": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "PHP",
+        "MySQL",
+        "XAMPP"
+      ],
+      "slug": "walawwa-rockside-security",
+      "category": [
+        1
+      ]
+    },
+    {
+      "show": true,
       "title": "Diet, Physical Activity & Academic Performance",
       "desc": [
         "An individual mini research project for the Probability and Statistics module, exploring how dietary habits and physical activity relate to the academic performance of SCU students. I designed an online questionnaire in Google Forms and collected primary data from 30 students on their eating patterns, water intake, exercise habits and self-rated academic performance.",
