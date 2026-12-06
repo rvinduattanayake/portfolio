@@ -296,6 +296,13 @@ export default function Education() {
 		],
 		2025: [
 			{
+				icon: faGraduationCap,
+				title: "Completed First Year of HDIT",
+				subtitle: "Higher Diploma in Information Technology (HDIT) - SLIIT City Uni",
+				date: "2025",
+				color: "from-yellow-400 to-orange-500",
+			},
+			{
 				icon: faPalette,
 				activity: true,
 				title: "Participant - ArtScape 2025",
