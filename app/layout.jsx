@@ -6,6 +6,7 @@ import "@fortawesome/fontawesome-svg-core/styles.css";
 config.autoAddCss = false;
 import { Analytics } from "@vercel/analytics/react";
 import ClientTopProgressBar from "@/components/ClientTopProgressBar";
+import BackToTop from "@/components/BackToTop";
 
 const poppins = Poppins({
 	subsets: ["latin"],
@@ -90,6 +91,7 @@ export default function RootLayout({ children }) {
 				<ClientTopProgressBar />
 				<Navbar />
 				{children}
+				<BackToTop />
 				<Analytics />
 			</body>
 		</html>

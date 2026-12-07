@@ -131,6 +131,12 @@ a[title]:hover:after {
 	color: #fff;
 }
 
+/* Soft glow on hover (skill tags, back-to-top). Uses the text colour, so it is
+   a dark glow in light mode and a light glow in dark mode. */
+.skill-glow:hover {
+	box-shadow: 0 0 18px 2px color-mix(in oklab, var(--color-black, #000) 35%, transparent);
+}
+
 .dark ::selection {
 	background: #dddddd;
 	color: #111;
