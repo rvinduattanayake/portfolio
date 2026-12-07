@@ -3,6 +3,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import PropTypes from "prop-types";
 import BlurImage from "@/public/image/placeholder/blur.jpg";
+import { TechIcon } from "@/components/TechIcon";
 
 export default function ProjectCard({ project, index, activeCategory }) {
 	return (
@@ -44,7 +45,8 @@ export default function ProjectCard({ project, index, activeCategory }) {
 								{project.tech.map((t, index) => (
 									<span
 										key={index}
-										className="m-1 px-4 py-2 bg-gray-600 text-white ">
+										className="m-1 inline-flex items-center gap-2 pl-1.5 pr-4 py-1.5 bg-gray-600 text-white">
+										<TechIcon name={t} size="sm" />
 										{t}
 									</span>
 								))}
