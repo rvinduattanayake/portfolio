@@ -6,7 +6,7 @@ import jsonData from "@/json/data.json";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
-import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
+import { faArrowUpRightFromSquare, faFilePdf } from "@fortawesome/free-solid-svg-icons";
 import NotFound from "@/app/not-found";
 import Image from "next/image";
 import BlurImage from "@/public/image/placeholder/blur.jpg";
@@ -196,6 +196,25 @@ function Page(props) {
 										Github{" "}
 										<FontAwesomeIcon
 											icon={faGithub}
+											className="ml-3"
+										/>
+									</a>
+								</p>
+							</div>
+						)}
+						{data.report && (
+							<div>
+								<h2 className="uppercase font-normal text-lg tracking-[8px] text-neutral-400">
+									Report
+								</h2>
+								<p className="text-2xl font-normal text-neutral-900">
+									<a
+										href={data.report}
+										target="_blank"
+										rel="noopener noreferrer">
+										Read the full report{" "}
+										<FontAwesomeIcon
+											icon={faFilePdf}
 											className="ml-3"
 										/>
 									</a>
