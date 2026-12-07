@@ -106,6 +106,44 @@
       ]
     },
     {
+      "show": true,
+      "title": "Black Forge Restaurant – About Us Page",
+      "desc": [
+        "A group project for the Emerging Technologies and Frameworks module, built to learn the basics of front-end frameworks. As a team we created a website for Black Forge, a fictional restaurant, and each member built one page. My part was the About Us page.",
+        "I used Bootstrap 5 for the responsive layout, navbar, image carousel and cards. I used jQuery for the interactive parts: fade-in sections on scroll, animated statistics counters, a back-to-top button and hover effects.",
+        "The image slider, chef profiles and customer testimonials are loaded from JSON data with jQuery AJAX and built from templates, so the content is kept separate from the layout."
+      ],
+      "year": "2025",
+      "preview": "",
+      "code": "",
+      "thumbnail": "/image/projects/web/black-forge/black-forge-thumbnail.jpg",
+      "images": [
+        "/image/projects/web/black-forge/black-forge-1-hero.jpg",
+        "/image/projects/web/black-forge/black-forge-2-story.jpg",
+        "/image/projects/web/black-forge/black-forge-3-team.jpg",
+        "/image/projects/web/black-forge/black-forge-4-testimonials.jpg",
+        "/image/projects/web/black-forge/black-forge-5-achievements.jpg"
+      ],
+      "captions": [
+        "The About Us banner with the Bootstrap navbar",
+        "Our Story section, followed by the image carousel",
+        "Founder profile and chef cards, loaded from JSON with jQuery AJAX",
+        "Careers card and customer testimonials with star ratings",
+        "Achievements with animated counters, and the footer"
+      ],
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "Bootstrap 5",
+        "jQuery",
+        "AJAX / JSON"
+      ],
+      "slug": "black-forge-about-us",
+      "category": [
+        1
+      ]
+    },
+    {
       "show": false,
       "title": "iv-kogen",
       "desc": [
