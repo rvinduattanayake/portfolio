@@ -1,23 +1,83 @@
 "use client";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
-import { CodepenIcon } from "./icons"
+import { CodepenIcon, MonitorIcon, ShieldIcon, ChartIcon } from "./icons";
 
+// Only what I have used in my projects. highlight: true marks the main skills.
 const skillCategories = {
 	web: {
 		title: "Web Development",
 		icon: CodepenIcon,
 		description: "Building modern, responsive web applications",
+		// Walawwa Rockside, Outfit Clothing, Black Forge
 		languages: [
+			{ name: "React", highlight: true },
+			{ name: "TypeScript", highlight: false },
+			{ name: "JavaScript", highlight: false },
+			{ name: "PHP", highlight: true },
+			{ name: "MySQL", highlight: true },
 			{ name: "HTML", highlight: false },
 			{ name: "CSS", highlight: false },
-			{ name: "JavaScript", highlight: false },
-			{ name: "PHP", highlight: false },
-			{ name: "JSON", highlight: false },
-			{ name: "MySQL", highlight: false },
-			{ name: "XAMPP", highlight: false },
+			{ name: "Tailwind CSS", highlight: false },
+			{ name: "Bootstrap", highlight: false },
+			{ name: "jQuery", highlight: false },
+			{ name: "AJAX / JSON", highlight: false },
+			{ name: "REST APIs", highlight: false },
 		],
-		tools: ["Git", "Github"],
+		tools: ["Git", "GitHub", "VS Code", "XAMPP", "phpMyAdmin"],
+	},
+	software: {
+		title: "Software Development",
+		icon: MonitorIcon,
+		description: "Desktop and web applications with Java and .NET",
+		// S M Chemicals Management System, Library Management System
+		languages: [
+			{ name: "Java", highlight: true },
+			{ name: "Java Swing", highlight: false },
+			{ name: "JDBC", highlight: false },
+			{ name: "C#", highlight: true },
+			{ name: "ASP.NET Core MVC", highlight: false },
+			{ name: ".NET 8", highlight: false },
+			{ name: "SQLite", highlight: false },
+			{ name: "MySQL", highlight: false },
+			{ name: "MVC Architecture", highlight: false },
+			{ name: "OOP", highlight: false },
+		],
+		tools: ["NetBeans", "VS Code", "Git", "GitHub", "Trello"],
+	},
+	security: {
+		title: "Information Security",
+		icon: ShieldIcon,
+		description: "Protecting data with access control and encryption",
+		// Walawwa Rockside Customer Information Security System
+		languages: [
+			{ name: "Security Assessment", highlight: true },
+			{ name: "Role-Based Access Control", highlight: true },
+			{ name: "AES-256-GCM Encryption", highlight: false },
+			{ name: "Data Masking", highlight: false },
+			{ name: "Audit Logging", highlight: false },
+			{ name: "Login Throttling", highlight: false },
+			{ name: "Session Timeout", highlight: false },
+			{ name: "CSRF Protection", highlight: false },
+			{ name: "Password Hashing", highlight: false },
+		],
+		tools: ["PHP", "MySQL", "XAMPP"],
+	},
+	data: {
+		title: "Data Analysis",
+		icon: ChartIcon,
+		description: "Collecting, analysing and presenting data",
+		// Diet, Physical Activity & Academic Performance research
+		languages: [
+			{ name: "R", highlight: true },
+			{ name: "Descriptive Statistics", highlight: false },
+			{ name: "Hypothesis Testing", highlight: false },
+			{ name: "One-Sample T-Test", highlight: false },
+			{ name: "Chi-Square Test", highlight: false },
+			{ name: "Survey Design", highlight: false },
+			{ name: "Data Visualisation", highlight: false },
+		],
+		tools: ["RStudio", "Google Forms", "Microsoft Excel"],
 	},
 };
 
@@ -98,10 +158,12 @@ function SkillDetails({ selectedSkill }) {
             <motion.span
               key={skill.name}
               variants={tagVariants}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 cursor-default flex items-center gap-2
+              whileHover={{ scale: 1.12, y: -2 }}
+              transition={{ type: "spring", stiffness: 400, damping: 15 }}
+              className={`skill-glow px-4 py-2 rounded-full text-sm font-medium transition-[box-shadow,background-color] duration-300 cursor-default flex items-center gap-2
                 ${
                   skill.highlight
-                    ? "bg-black text-white shadow-md border-black scale-105 z-10 hover:shadow-lg"
+                    ? "bg-black text-white shadow-md border-black z-10"
                     : "bg-gradient-to-r from-gray-200/60 to-white/40 border border-gray-400/40 text-black hover:bg-white/60"
                 }`}
             >
@@ -135,7 +197,9 @@ function SkillDetails({ selectedSkill }) {
             <motion.span
               key={tool}
               variants={tagVariants}
-              className="px-4 py-1.5 bg-gray-300/30 border border-gray-400/20 rounded-lg text-gray-600 text-xs font-medium"
+              whileHover={{ scale: 1.12, y: -2 }}
+              transition={{ type: "spring", stiffness: 400, damping: 15 }}
+              className="skill-glow cursor-default transition-[box-shadow,background-color] duration-300 hover:bg-gray-300/60 px-4 py-1.5 bg-gray-300/30 border border-gray-400/20 rounded-lg text-gray-600 text-xs font-medium"
             >
               {tool}
             </motion.span>
