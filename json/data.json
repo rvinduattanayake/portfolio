@@ -13,7 +13,14 @@
       "preview": "",
       "code": "https://github.com/rvinduattanayake/hotel_security",
       "thumbnail": "/image/projects/web/walawwa-rockside/walawwa-thumbnail.jpg",
-      "images": [],
+      "images": [
+        "/image/projects/web/walawwa-rockside/walawwa-1-dashboard.png",
+        "/image/projects/web/walawwa-rockside/walawwa-2-login-web.png",
+        "/image/projects/web/walawwa-rockside/walawwa-3-customers-receptionist-web.png",
+        "/image/projects/web/walawwa-rockside/walawwa-4-customers-admin-web.png",
+        "/image/projects/web/walawwa-rockside/walawwa-5-customer-form-web.png",
+        "/image/projects/web/walawwa-rockside/walawwa-6-audit-log.png"
+      ],
       "tech": [
         "React",
         "TypeScript",
