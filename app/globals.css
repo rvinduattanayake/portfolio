@@ -1,5 +1,62 @@
 @import "tailwindcss";
 
+/* dark: variant follows the .dark class on <html> (set by the theme toggle) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Dark theme. The site is grayscale, so dark mode swaps each gray step with
+ * its opposite (50 <-> 950, 100 <-> 900 ...) and swaps white and black.
+ * Every existing utility (bg-gray-700, text-black, bg-white/20 ...) follows.
+ */
+.dark {
+	color-scheme: dark;
+	--page-bg: oklch(0.19 0 0);
+
+	--color-white: oklch(0.25 0 0);
+	--color-black: oklch(0.96 0 0);
+
+	--color-gray-50: oklch(0.13 0.028 261.692);
+	--color-gray-100: oklch(0.21 0.034 264.665);
+	--color-gray-200: oklch(0.278 0.033 256.848);
+	--color-gray-300: oklch(0.373 0.034 259.733);
+	--color-gray-400: oklch(0.446 0.03 256.802);
+	--color-gray-500: oklch(0.64 0.025 262);
+	--color-gray-600: oklch(0.707 0.022 261.325);
+	--color-gray-700: oklch(0.872 0.01 258.338);
+	--color-gray-800: oklch(0.928 0.006 264.531);
+	--color-gray-900: oklch(0.967 0.003 264.542);
+	--color-gray-950: oklch(0.985 0.002 247.839);
+
+	--color-slate-50: oklch(0.129 0.042 264.695);
+	--color-slate-100: oklch(0.208 0.042 265.755);
+	--color-slate-200: oklch(0.279 0.041 260.031);
+	--color-slate-300: oklch(0.372 0.044 257.287);
+	--color-slate-400: oklch(0.446 0.043 257.281);
+	--color-slate-600: oklch(0.704 0.04 256.788);
+	--color-slate-700: oklch(0.869 0.022 252.894);
+	--color-slate-800: oklch(0.929 0.013 255.508);
+	--color-slate-900: oklch(0.968 0.007 247.896);
+	--color-slate-950: oklch(0.984 0.003 247.858);
+
+	--color-neutral-50: oklch(0.145 0 0);
+	--color-neutral-100: oklch(0.205 0 0);
+	--color-neutral-200: oklch(0.269 0 0);
+	--color-neutral-300: oklch(0.371 0 0);
+	--color-neutral-400: oklch(0.439 0 0);
+	--color-neutral-500: oklch(0.64 0 0);
+	--color-neutral-600: oklch(0.708 0 0);
+	--color-neutral-700: oklch(0.87 0 0);
+	--color-neutral-800: oklch(0.922 0 0);
+	--color-neutral-900: oklch(0.97 0 0);
+	--color-neutral-950: oklch(0.985 0 0);
+}
+
+/* Things that stay the same in both themes (e.g. the photo lightbox) */
+.dark .theme-fixed {
+	--color-white: #fff;
+	--color-black: #000;
+}
+
 html {
 	font-size: clamp(13px, 0.89vw, 17px) !important;
 	scroll-behavior: smooth;
@@ -7,8 +64,9 @@ html {
 
 body {
 	font-family: var(--font-poppins), sans-serif !important;
-	color: black;
-	background-color: rgb(230, 230, 230);
+	color: var(--color-black, black);
+	background-color: var(--page-bg, rgb(230, 230, 230));
+	transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 h1,
@@ -71,4 +129,13 @@ a[title]:hover:after {
 ::selection {
 	background: #333333;
 	color: #fff;
+}
+
+.dark ::selection {
+	background: #dddddd;
+	color: #111;
+}
+
+.dark #nprogress .bar {
+	background: rgb(220, 220, 220);
 }

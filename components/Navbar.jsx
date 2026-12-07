@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const navVariant = {
 	open: {
@@ -149,7 +150,8 @@ const Navbar = () => {
 						Ravindu
 					</h1>
 				</div>
-				<div className="flex flex-row items-center">
+				<div className="flex flex-row items-center gap-4">
+					<ThemeToggle className={isNavOpen ? "text-white" : ""} />
 					<button
 						aria-label={isNavOpen ? "Close menu" : "Open menu"}
 						className="burger button flex flex-col justify-center items-center space-y-1.5 "
