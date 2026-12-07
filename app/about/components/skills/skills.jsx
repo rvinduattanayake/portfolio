@@ -2,6 +2,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { CodepenIcon, MonitorIcon, ShieldIcon, ChartIcon } from "./icons";
+import { TechIcon } from "./techIcons";
 
 // Only what I have used in my projects. highlight: true marks the main skills.
 const skillCategories = {
@@ -160,17 +161,18 @@ function SkillDetails({ selectedSkill }) {
               variants={tagVariants}
               whileHover={{ scale: 1.12, y: -2 }}
               transition={{ type: "spring", stiffness: 400, damping: 15 }}
-              className={`skill-glow px-4 py-2 rounded-full text-sm font-medium transition-[box-shadow,background-color] duration-300 cursor-default flex items-center gap-2
+              className={`skill-glow pl-1 pr-4 py-1 rounded-full text-sm font-medium transition-[box-shadow,background-color] duration-300 cursor-default flex items-center gap-2
                 ${
                   skill.highlight
                     ? "bg-black text-white shadow-md border-black z-10"
                     : "bg-gradient-to-r from-gray-200/60 to-white/40 border border-gray-400/40 text-black hover:bg-white/60"
                 }`}
             >
+              <TechIcon name={skill.name} />
+              {skill.name}
               {skill.highlight && (
                 <span className="text-yellow-400 text-[10px] animate-pulse">✦</span>
               )}
-              {skill.name}
             </motion.span>
           ))}
         </motion.div>
@@ -199,8 +201,9 @@ function SkillDetails({ selectedSkill }) {
               variants={tagVariants}
               whileHover={{ scale: 1.12, y: -2 }}
               transition={{ type: "spring", stiffness: 400, damping: 15 }}
-              className="skill-glow cursor-default transition-[box-shadow,background-color] duration-300 hover:bg-gray-300/60 px-4 py-1.5 bg-gray-300/30 border border-gray-400/20 rounded-lg text-gray-600 text-xs font-medium"
+              className="skill-glow cursor-default transition-[box-shadow,background-color] duration-300 hover:bg-gray-300/60 inline-flex items-center gap-2 pl-1 pr-4 py-1 bg-gray-300/30 border border-gray-400/20 rounded-lg text-gray-600 text-xs font-medium"
             >
+              <TechIcon name={tool} size="sm" />
               {tool}
             </motion.span>
           ))}
