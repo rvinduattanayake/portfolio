@@ -8,6 +8,8 @@ import {
 	faDharmachakra,
 	faPalette,
 	faBaseballBatBall,
+	faUserShield,
+	faStar,
 	faChevronDown,
 	faChevronUp,
 	faXmark,
@@ -421,6 +423,31 @@ export default function Education() {
 				photos: [
 					{ src: Sil1, caption: "Taking part in the college Wesak Perahera" },
 				],
+			},
+			{
+				icon: faUserShield,
+				title: "Member - Junior Prefects' Guild",
+				subtitle: "Served as a member of the Junior Prefects' Guild of St. Sylvester's College, Kandy, contributing to student leadership and school responsibilities",
+				date: "2016",
+				color: "from-blue-400 to-indigo-600",
+			},
+		],
+		2013: [
+			{
+				icon: faStar,
+				title: "Gold Star Award - Cub Scouts",
+				subtitle: "Achieved the Gold Star, the highest award presented to Cub Scouts, for commitment, discipline, leadership and active participation in scouting activities",
+				date: "2013",
+				color: "from-amber-400 to-yellow-600",
+			},
+		],
+		2012: [
+			{
+				icon: faUserShield,
+				title: "Primary Prefect - St. Sylvester's College",
+				subtitle: "Selected as a Primary Prefect of St. Sylvester's College, Kandy, demonstrating leadership, responsibility and discipline",
+				date: "2012",
+				color: "from-blue-400 to-indigo-600",
 			},
 		],
 	};
