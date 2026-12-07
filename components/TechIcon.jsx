@@ -18,6 +18,29 @@ import {
 	SiR,
 	SiRstudioide,
 	SiGoogleforms,
+	SiNextdotjs,
+	SiPython,
+	SiNodedotjs,
+	SiPostgresql,
+	SiLaravel,
+	SiFirebase,
+	SiVite,
+	SiExpress,
+	SiPrisma,
+	SiFlask,
+	SiTensorflow,
+	SiScikitlearn,
+	SiGooglecloud,
+	SiVercel,
+	SiShadcnui,
+	SiDaisyui,
+	SiReactrouter,
+	SiLivewire,
+	SiInertia,
+	SiGooglegemini,
+	SiOpengl,
+	SiDiscord,
+	SiHuggingface,
 } from "react-icons/si";
 import { FaJava } from "react-icons/fa";
 import { VscVscode } from "react-icons/vsc";
@@ -108,6 +131,51 @@ const techIcons = {
 	RStudio: [SiRstudioide, "#75AADB"],
 	"Google Forms": [SiGoogleforms, "#7248B9"],
 	"Microsoft Excel": [PiMicrosoftExcelLogoFill, "#217346"],
+
+	// Other project tech
+	"Next.js": [SiNextdotjs, "#000000"],
+	Python: [SiPython, "#3776AB"],
+	"Node.js": [SiNodedotjs, "#5FA04E"],
+	PostgreSQL: [SiPostgresql, "#4169E1"],
+	Laravel: [SiLaravel, "#FF2D20"],
+	Firebase: [SiFirebase, "#DD2C00"],
+	Vite: [SiVite, "#646CFF"],
+	Express: [SiExpress, "#000000"],
+	Prisma: [SiPrisma, "#2D3748"],
+	Flask: [SiFlask, "#000000"],
+	TensorFlow: [SiTensorflow, "#FF6F00"],
+	"scikit-learn": [SiScikitlearn, "#F7931E"],
+	"Google Cloud": [SiGooglecloud, "#4285F4"],
+	"Vercel Blob": [SiVercel, "#000000"],
+	"shadcn/ui": [SiShadcnui, "#000000"],
+	"daisyUI": [SiDaisyui, "#1AD1A5"],
+	"React Router": [SiReactrouter, "#CA4245"],
+	Livewire: [SiLivewire, "#FB70A9"],
+	"Inertia.js": [SiInertia, "#9553E9"],
+	"Gemini API": [SiGooglegemini, "#8E75B2"],
+	OpenGL: [SiOpengl, "#5586A4"],
+	"Discord.py": [SiDiscord, "#5865F2"],
+	Transformers: [SiHuggingface, "#FFB000"],
+};
+
+// Other spellings used in json/data.json
+const aliases = {
+	MySQLi: "MySQL",
+	HTML5: "HTML",
+	CSS3: "CSS",
+	"Bootstrap 5": "Bootstrap",
+	ReactJS: "React",
+	NextJS: "Next.js",
+	NodeJS: "Node.js",
+	Typescript: "TypeScript",
+	Javascript: "JavaScript",
+	JS: "JavaScript",
+	TailwindCSS: "Tailwind CSS",
+	Tensorflow: "TensorFlow",
+	Sklearn: "scikit-learn",
+	GCP: "Google Cloud",
+	"Shadcn UI": "shadcn/ui",
+	"Daisy UI": "daisyUI",
 };
 
 /**
@@ -116,7 +184,7 @@ const techIcons = {
  * dark mode and on the black highlighted tags.
  */
 export function TechIcon({ name, size = "md" }) {
-	const [Icon, color] = techIcons[name] ?? [TbCode, "#6B7280"];
+	const [Icon, color] = techIcons[aliases[name] ?? name] ?? [TbCode, "#6B7280"];
 	const box =
 		size === "sm"
 			? "w-6 h-6 rounded-md [&>svg]:w-4 [&>svg]:h-4"

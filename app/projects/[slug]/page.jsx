@@ -10,6 +10,7 @@ import { faArrowUpRightFromSquare, faFilePdf } from "@fortawesome/free-solid-svg
 import NotFound from "@/app/not-found";
 import Image from "next/image";
 import BlurImage from "@/public/image/placeholder/blur.jpg";
+import { TechIcon } from "@/components/TechIcon";
 import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
 import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
 import { faChevronUp } from "@fortawesome/free-solid-svg-icons";
@@ -159,9 +160,14 @@ function Page(props) {
 							<h2 className="uppercase font-normal text-lg tracking-[8px] text-neutral-400">
 								Technology
 							</h2>
-							<p className="text-2xl font-normal text-neutral-900">
-								{data.tech.join(", ")}
-							</p>
+							<ul className="flex flex-wrap gap-x-5 gap-y-2 mt-1 text-xl font-normal text-neutral-900">
+								{data.tech.map((t) => (
+									<li key={t} className="flex items-center gap-2">
+										<TechIcon name={t} />
+										{t}
+									</li>
+								))}
+							</ul>
 						</div>
 						<div>
 							<h2 className="uppercase font-normal text-lg tracking-[8px] text-neutral-400">

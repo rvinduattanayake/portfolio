@@ -2,7 +2,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { CodepenIcon, MonitorIcon, ShieldIcon, ChartIcon } from "./icons";
-import { TechIcon } from "./techIcons";
+import { TechIcon } from "@/components/TechIcon";
 
 // Only what I have used in my projects. highlight: true marks the main skills.
 const skillCategories = {
