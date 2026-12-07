@@ -14,27 +14,34 @@ import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
 import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
 import { faChevronUp } from "@fortawesome/free-solid-svg-icons";
 
-function ProjectImage({ src, alt, index }) {
+function ProjectImage({ src, alt, caption, index }) {
 	const [loaded, setLoaded] = useState(false);
 	const handleLoad = useCallback(() => setLoaded(true), []);
 
 	return (
-		<div className="relative mb-5 max-w-7xl mx-auto w-full">
-			{!loaded && (
-				<div className="absolute inset-0 animate-pulse bg-neutral-300 rounded" />
+		<figure className={`max-w-7xl mx-auto w-full ${caption ? "mb-10" : "mb-5"}`}>
+			<div className="relative">
+				{!loaded && (
+					<div className="absolute inset-0 animate-pulse bg-neutral-300 rounded" />
+				)}
+				<Image
+					src={src}
+					alt={alt}
+					width={1920}
+					height={1080}
+					className={`h-auto w-full object-contain transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"}`}
+					placeholder="blur"
+					blurDataURL={BlurImage.src}
+					loading={index === 0 ? "eager" : "lazy"}
+					onLoad={handleLoad}
+				/>
+			</div>
+			{caption && (
+				<figcaption className="mt-3 text-sm md:text-base text-neutral-500">
+					{caption}
+				</figcaption>
 			)}
-			<Image
-				src={src}
-				alt={alt}
-				width={1920}
-				height={1080}
-				className={`h-auto w-full object-contain transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"}`}
-				placeholder="blur"
-				blurDataURL={BlurImage.src}
-				loading={index === 0 ? "eager" : "lazy"}
-				onLoad={handleLoad}
-			/>
-		</div>
+		</figure>
 	);
 }
 
@@ -243,7 +250,8 @@ function Page(props) {
 						<ProjectImage
 							key={index}
 							src={image}
-							alt={`Project Image ${index + 1}`}
+							alt={data.captions?.[index] ?? `Project Image ${index + 1}`}
+							caption={data.captions?.[index]}
 							index={index}
 						/>
 					))}

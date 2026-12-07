@@ -21,6 +21,14 @@
         "/image/projects/web/walawwa-rockside/walawwa-5-customer-form-web.png",
         "/image/projects/web/walawwa-rockside/walawwa-6-audit-log.png"
       ],
+      "captions": [
+        "Admin dashboard: guest totals, new guests per day, recently added records and recent security activity.",
+        "Sign-in page: only authorised staff can log in, and repeated failed attempts are blocked.",
+        "Receptionist view: phone numbers are masked, and revealing one is recorded in the audit log.",
+        "Admin view: full access to guest records (phone numbers blurred here for privacy).",
+        "Adding a guest: the phone number is encrypted with AES-256-GCM before it is stored.",
+        "Audit log: every sign-in, record change, phone reveal and export, with filters and CSV export."
+      ],
       "tech": [
         "React",
         "TypeScript",

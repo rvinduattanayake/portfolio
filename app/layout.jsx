@@ -70,9 +70,18 @@ const jsonLd = {
 	],
 };
 
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(d)document.documentElement.classList.add("dark")}catch(e){}})();`;
+
 export default function RootLayout({ children }) {
 	return (
-		<html lang="en" className={`${poppins.variable} ${jost.variable}`}>
+		<html
+			lang="en"
+			className={`${poppins.variable} ${jost.variable}`}
+			suppressHydrationWarning>
+			<head>
+				{/* Apply the saved (or system) theme before the first paint, so there is no flash */}
+				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
+			</head>
 			<body>
 				<script
 					type="application/ld+json"
