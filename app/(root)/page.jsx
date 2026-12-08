@@ -5,7 +5,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 
 // components
@@ -16,11 +16,112 @@ import Setup from "@/public/image/setup.jpeg";
 import ProjectAll from "@/public/image/projects.jpg";
 import Hr from "@/components/Hr";
 // icons
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Icon3D from "@/components/Icon3D";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { faDiscord } from "@fortawesome/free-brands-svg-icons";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+
+const contactLinks = [
+	{
+		icon: faEnvelope,
+		name: "Email",
+		label: "Send email",
+		href: "mailto:rvinduattanayake@gmail.com?subject=Hello&body=Hello Ravindu,",
+		external: false,
+		face: "from-rose-300 to-red-600",
+		depth: "text-red-900",
+		glow: "rgba(239,68,68,0.55)",
+	},
+	{
+		icon: faGithub,
+		name: "GitHub",
+		label: "GitHub profile",
+		href: "https://github.com/rvinduattanayake",
+		external: true,
+		face: "from-gray-400 to-gray-900",
+		depth: "text-black",
+		glow: "rgba(156,163,175,0.6)",
+	},
+	{
+		icon: faLinkedin,
+		name: "LinkedIn",
+		label: "LinkedIn profile",
+		href: "https://www.linkedin.com/in/ravindu02",
+		external: true,
+		face: "from-sky-300 to-blue-700",
+		depth: "text-blue-950",
+		glow: "rgba(37,99,235,0.55)",
+	},
+	{
+		icon: faDiscord,
+		name: "Discord",
+		label: "Discord profile",
+		href: "https://discord.com/users/1536077830612590632",
+		external: true,
+		face: "from-indigo-300 to-indigo-600",
+		depth: "text-indigo-950",
+		glow: "rgba(99,102,241,0.55)",
+	},
+];
+
+function ContactIcon3D({ link, reduceMotion }) {
+	return (
+		<motion.a
+			href={link.href}
+			{...(link.external && {
+				target: "_blank",
+				rel: "noopener noreferrer",
+			})}
+			aria-label={link.label}
+			initial="rest"
+			animate="rest"
+			whileHover="hover"
+			whileFocus="hover"
+			whileTap={{ scale: 0.9 }}
+			className="relative flex justify-center items-center bg-gray-700 w-14 h-14 rounded-full outline-none"
+			style={{ perspective: 500 }}>
+			{/* Glowing 3D disc that appears behind the icon on hover */}
+			<motion.span
+				aria-hidden="true"
+				variants={{
+					rest: { opacity: 0, scale: 0.6, rotateX: 0 },
+					hover: {
+						opacity: 1,
+						scale: 1,
+						rotateX: reduceMotion ? 0 : 20,
+					},
+				}}
+				transition={{ duration: 0.25 }}
+				className={`absolute inset-0 rounded-full bg-gradient-to-br ${link.face}`}
+				style={{
+					boxShadow: `0 5px 0 rgba(0,0,0,0.35), 0 10px 22px ${link.glow}`,
+				}}
+			/>
+
+			<Icon3D
+				icon={link.icon}
+				depth={link.depth}
+				glow={link.glow}
+				reduceMotion={reduceMotion}
+				sizeClass="text-3xl"
+			/>
+
+			{/* Name tooltip */}
+			<motion.span
+				role="tooltip"
+				variants={{
+					rest: { opacity: 0, y: 8, scale: 0.9 },
+					hover: { opacity: 1, y: 0, scale: 1 },
+				}}
+				transition={{ duration: 0.2, ease: "easeOut" }}
+				className="pointer-events-none absolute bottom-full mb-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-gray-800 px-3 py-1.5 text-sm font-medium text-gray-50 shadow-lg ring-1 ring-white/10">
+				<span className="absolute left-1/2 -bottom-1 h-2 w-2 -translate-x-1/2 rotate-45 bg-gray-800" />
+				{link.name}
+			</motion.span>
+		</motion.a>
+	);
+}
 
 function ScrollIndicator() {
 	const [dismissed, setDismissed] = useState(false);
@@ -64,6 +165,7 @@ function ScrollIndicator() {
 }
 
 const MyPage = () => {
+	const reduceMotion = useReducedMotion();
 	return (
 		<>
 			<section id="home" className="section">
@@ -372,73 +474,21 @@ const MyPage = () => {
 						</motion.p>
 						{/* icons */}
 						<div className="flex justify-center items-center space-x-4">
-							<motion.a
-								href="mailto:rvinduattanayake@gmail.com?subject=Hello&body=Hello Ravindu,"
-								aria-label="Send email"
-								className="flex justify-center items-center bg-gray-700 w-14 h-14 rounded-full text-gray-100 hover:bg-gray-400 transition-all ease-in-out duration-300"
-								initial={{ y: 40, opacity: 0 }}
-								whileInView={{ y: 0, opacity: 1 }}
-								transition={{
-									y: { delay: 0.1 },
-									opacity: { delay: 0.2 },
-								}}>
-								<FontAwesomeIcon
-									icon={faEnvelope}
-									className="text-3xl"
-								/>
-							</motion.a>
-
-							<motion.a
-								href="https://github.com/rvinduattanayake"
-								target="_blank"
-								rel="noopener noreferrer"
-								aria-label="GitHub profile"
-								className="flex justify-center items-center bg-gray-700 w-14 h-14 rounded-full text-gray-100 hover:bg-gray-400 transition-all ease-in-out duration-300"
-								initial={{ opacity: 0, y: 40 }}
-								whileInView={{ opacity: 1, y: 0 }}
-								transition={{
-									y: { delay: 0.2 },
-									opacity: { delay: 0.3 },
-								}}>
-								<FontAwesomeIcon
-									icon={faGithub}
-									className="text-3xl"
-								/>
-							</motion.a>
-							<motion.a
-								href="https://www.linkedin.com/in/ravindu02"
-								target="_blank"
-								rel="noopener noreferrer"
-								aria-label="LinkedIn profile"
-								className="flex justify-center items-center bg-gray-700 w-14 h-14 rounded-full text-gray-100 hover:bg-gray-400 transition-all ease-in-out duration-300"
-								initial={{ opacity: 0, y: 40 }}
-								whileInView={{ opacity: 1, y: 0 }}
-								transition={{
-									y: { delay: 0.3 },
-									opacity: { delay: 0.4 },
-								}}>
-								<FontAwesomeIcon
-									icon={faLinkedin}
-									className="text-3xl"
-								/>
-							</motion.a>
-							<motion.a
-								href="https://discord.com/users/1536077830612590632"
-								target="_blank"
-								rel="noopener noreferrer"
-								aria-label="Discord profile"
-								className="flex justify-center items-center bg-gray-700 w-14 h-14 rounded-full text-gray-100 hover:bg-gray-400 transition-all ease-in-out duration-300"
-								initial={{ opacity: 0, y: 40 }}
-								whileInView={{ opacity: 1, y: 0 }}
-								transition={{
-									y: { delay: 0.4 },
-									opacity: { delay: 0.5 },
-								}}>
-								<FontAwesomeIcon
-									icon={faDiscord}
-									className="text-3xl"
-								/>
-							</motion.a>
+							{contactLinks.map((link, index) => (
+								<motion.div
+									key={link.name}
+									initial={{ y: 40, opacity: 0 }}
+									whileInView={{ y: 0, opacity: 1 }}
+									transition={{
+										y: { delay: 0.1 * (index + 1) },
+										opacity: { delay: 0.1 * (index + 2) },
+									}}>
+									<ContactIcon3D
+										link={link}
+										reduceMotion={reduceMotion}
+									/>
+								</motion.div>
+							))}
 						</div>
 					</div>
 				</div>
