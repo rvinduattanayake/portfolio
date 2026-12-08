@@ -48,11 +48,8 @@ import Cric1 from "@/public/image/cricket/cric-1.jpg";
 import Cric2 from "@/public/image/cricket/cric-2.jpg";
 import Cric3 from "@/public/image/cricket/cric-3.jpg";
 import C1 from "@/public/image/cricket/c-1.jpg";
-import C2 from "@/public/image/cricket/c-2.jpg";
 import C3 from "@/public/image/cricket/c-3.jpg";
-import C4 from "@/public/image/cricket/c-4.jpg";
 import C5 from "@/public/image/cricket/c-5.jpg";
-import C6 from "@/public/image/cricket/c-6.jpg";
 
 function Wrapper({ children }) {
 	return (
@@ -241,40 +238,6 @@ export default function Education() {
 				"Completed my primary and secondary education, building the foundational academic base that led into pursuing further studies in Information Technology.",
 		},
 	];
-	// Modules covered in the HDIT programme at SLIIT City Uni
-	const hditModules = [
-		{
-			year: "Year 1",
-			modules: [
-				"Introduction to Programming (C / C++)",
-				"Computing Fundamentals",
-				"Data Communications & Computer Networks",
-				"Business English & Communication Skills",
-				"Mathematics for Computing",
-				"Object Oriented Programming (Java)",
-				"Web Application Development",
-				"Software Engineering",
-				"Database Management Systems",
-				"Emerging Technologies and Frameworks",
-			],
-		},
-		{
-			year: "Year 2",
-			modules: [
-				"Operating Systems",
-				"Probability and Statistics",
-				"Data Communications & Computer Networks II",
-				"Data Structures and Algorithms",
-				"Human Computer Interaction",
-				"Design & Analysis of Algorithms",
-				"Professional Skills",
-				"Computer Security",
-				"Project & Professional Practice",
-				"Data Systems",
-				"Employability Skills Development",
-			],
-		},
-	];
 	const achievementsByYear = {
 		2026: [
 			{
@@ -374,11 +337,8 @@ export default function Education() {
 					{ src: Cric2, caption: "Batting at BLAZE Battle 2023" },
 					{ src: Cric3, caption: "With my batting partner at BLAZE Battle 2023" },
 					{ src: C1, caption: "Bowling at BLAZE Battle 2023" },
-					{ src: C2, caption: "Bowling at BLAZE Battle 2023" },
 					{ src: C3, caption: "Bowling at BLAZE Battle 2023" },
-					{ src: C4, caption: "Bowling at BLAZE Battle 2023" },
 					{ src: C5, caption: "Bowling at BLAZE Battle 2023" },
-					{ src: C6, caption: "Bowling at BLAZE Battle 2023" },
 				],
 			},
 		],
@@ -543,33 +503,6 @@ export default function Education() {
 								</p>
 							</div>
 						))}
-					</div>
-					{/* HDIT modules, full width under the education entries */}
-					<div className="mt-8 rounded-2xl border border-white/30 bg-white/20 backdrop-blur-md p-5 md:p-6 shadow-lg">
-						<h3 className="font-semibold text-lg">
-							HDIT Modules - SLIIT City Uni
-						</h3>
-						<p className="text-sm text-gray-500 mb-4">
-							Modules I completed in the Higher Diploma in Information Technology.
-						</p>
-						<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-							{hditModules.map((group) => (
-								<div key={group.year}>
-									<h4 className="text-sm font-semibold uppercase tracking-wider text-gray-500 mb-3">
-										{group.year}
-									</h4>
-									<ul className="flex flex-wrap gap-2">
-										{group.modules.map((module) => (
-											<li
-												key={module}
-												className="rounded-full border border-gray-300/60 px-3 py-1 text-sm">
-												{module}
-											</li>
-										))}
-									</ul>
-								</div>
-							))}
-						</div>
 					</div>
 				</motion.div>
 				{/* Achievements - full width */}
