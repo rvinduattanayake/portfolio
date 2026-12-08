@@ -509,85 +509,82 @@ export default function Education() {
 						Get to know more about my educational background.
 					</p>
 				</motion.div>
-				{/* Main Content */}
-				<div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-					{/* Education Section - Left */}
-					<motion.div
-						className="px-5"
-						initial={{ opacity: 0, x: -50 }}
-						whileInView={{ opacity: 1, x: 0 }}
-						transition={{ duration: 0.8, delay: 0.2 }}>
-						<div className="gap-4 mb-6 flex items-stretch md:h-[300px] xl:h-[400px]">
-							<div className="flex-[1] transition-all duration-300 ease-in-out hover:flex-[3] group">
-								<Image
-									src={Me5}
-									width={400}
-									height={225}
-									alt="Ravindu"
-									className="rounded-lg w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300 ease-in-out"
-								/>
-							</div>
-							<div className="flex-[1] transition-all duration-300 ease-in-out hover:flex-[3] group">
-								<Image
-									src={Me4}
-									width={400}
-									height={225}
-									alt="Ravindu"
-									className="rounded-lg w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300 ease-in-out"
-								/>
-							</div>
-							<div className="flex-[1] transition-all duration-300 ease-in-out hover:flex-[3] group">
-								<Image
-									src={Me6}
-									width={400}
-									height={225}
-									alt="Ravindu"
-									className="rounded-lg w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300 ease-in-out"
-								/>
-							</div>
-						</div>
-						<div className="space-y-6">
-							{educationHistory.map((edu, index) => (
-								<div
-									key={index}
-									className="border-l-2 border-gray-300 pl-4">
-									<div className="font-medium text-sm text-gray-500 mb-1">
-										{edu.period}
-									</div>
-									<h2 className="font-semibold text-xl">
-										{edu.institution}
-									</h2>
-									<h3 className="text-md font-normal mb-2">
-										{edu.subtitle}
-									</h3>
-									<p className="text-gray-600 text-justify title text-base">
-										{edu.description}
-									</p>
-								</div>
-							))}
-						</div>
-					</motion.div>{" "}
-					{/* Achievements Section - Right */}
-					<motion.div
-						className="flex flex-col justify-start px-5 md:px-0"
-						initial={{ opacity: 0, x: 50 }}
-						whileInView={{ opacity: 1, x: 0 }}
-						transition={{ duration: 0.8, delay: 0.4 }}>
-						<h2 className="font-semibold text-xl mt-7">
-							Achievements
-						</h2>
-						<p className="text-md font-normal mb-3 md:mb-6">
-							Some of my achievements during my study.
-						</p>
-
-							<TimelineList
-								items={achievements}
-								onPhotoClick={openLightbox}
-								initialCount={4}
+				{/* Education - full width */}
+				<motion.div
+					className="px-5"
+					initial={{ opacity: 0, y: 30 }}
+					whileInView={{ opacity: 1, y: 0 }}
+					viewport={{ once: true }}
+					transition={{ duration: 0.6 }}>
+					<div className="gap-4 mb-6 flex items-stretch md:h-[300px] xl:h-[400px]">
+						<div className="flex-[1] transition-all duration-300 ease-in-out hover:flex-[3] group">
+							<Image
+								src={Me5}
+								width={400}
+								height={225}
+								alt="Ravindu"
+								className="rounded-lg w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300 ease-in-out"
 							/>
-					</motion.div>
-				</div>
-				{/* Extra-Curricular Activities - full width below */}
+						</div>
+						<div className="flex-[1] transition-all duration-300 ease-in-out hover:flex-[3] group">
+							<Image
+								src={Me4}
+								width={400}
+								height={225}
+								alt="Ravindu"
+								className="rounded-lg w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300 ease-in-out"
+							/>
+						</div>
+						<div className="flex-[1] transition-all duration-300 ease-in-out hover:flex-[3] group">
+							<Image
+								src={Me6}
+								width={400}
+								height={225}
+								alt="Ravindu"
+								className="rounded-lg w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300 ease-in-out"
+							/>
+						</div>
+					</div>
+					<div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+						{educationHistory.map((edu, index) => (
+							<div
+								key={index}
+								className="border-l-2 border-gray-300 pl-4">
+								<div className="font-medium text-sm text-gray-500 mb-1">
+									{edu.period}
+								</div>
+								<h2 className="font-semibold text-xl">
+									{edu.institution}
+								</h2>
+								<h3 className="text-md font-normal mb-2">
+									{edu.subtitle}
+								</h3>
+								<p className="text-gray-600 text-justify title text-base">
+									{edu.description}
+								</p>
+							</div>
+						))}
+					</div>
+				</motion.div>
+				{/* Achievements - full width */}
+				<motion.div
+					className="px-5"
+					initial={{ opacity: 0, y: 30 }}
+					whileInView={{ opacity: 1, y: 0 }}
+					viewport={{ once: true }}
+					transition={{ duration: 0.6 }}>
+					<h2 className="font-semibold text-xl">Achievements</h2>
+					<p className="text-md font-normal mb-3 md:mb-6">
+						Some of my achievements during my study.
+					</p>
+					<TimelineList
+						items={achievements}
+						onPhotoClick={openLightbox}
+						twoColumns
+						initialCount={achievements.length}
+					/>
+				</motion.div>
+				{/* Extra-Curricular Activities - full width */}
 				<motion.div
 					className="px-5"
 					initial={{ opacity: 0, y: 30 }}
