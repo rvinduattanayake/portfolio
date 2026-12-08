@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
 	faHome,
 	faUser,
@@ -8,6 +7,7 @@ import {
 	faEnvelope,
 } from "@fortawesome/free-solid-svg-icons";
 import { motion, useReducedMotion } from "framer-motion";
+import Icon3D from "@/components/Icon3D";
 
 const navItems = [
 	{
@@ -47,58 +47,6 @@ const navItems = [
 		glow: "rgba(168,85,247,0.55)",
 	},
 ];
-
-// Number of stacked layers behind the icon face, used to fake an extruded 3D glyph.
-const DEPTH_LAYERS = 5;
-
-const Icon3D = ({ item, active, reduceMotion }) => {
-	const iconVariants = {
-		rest: { rotateY: 0, rotateX: 0, z: 0, scale: active ? 1.1 : 1 },
-		hover: reduceMotion
-			? { scale: 1.15 }
-			: {
-					rotateY: [0, 360],
-					rotateX: [0, -15, 0],
-					z: 12,
-					scale: 1.2,
-					transition: { duration: 0.9, ease: "easeInOut" },
-			  },
-	};
-
-	return (
-		<motion.span
-			variants={iconVariants}
-			transition={{ type: "spring", stiffness: 260, damping: 18 }}
-			className="relative z-10 flex items-center justify-center"
-			style={{ transformStyle: "preserve-3d" }}>
-			{/* Extrusion layers */}
-			{Array.from({ length: DEPTH_LAYERS }).map((_, i) => (
-				<span
-					key={i}
-					aria-hidden="true"
-					className={`absolute inset-0 flex items-center justify-center ${item.depth}`}
-					style={{
-						transform: `translateZ(${-(i + 1)}px)`,
-						opacity: 1 - i * 0.12,
-					}}>
-					<FontAwesomeIcon icon={item.icon} className="text-xl" />
-				</span>
-			))}
-			{/* Front face */}
-			<span
-				className="relative flex items-center justify-center"
-				style={{ transform: "translateZ(1px)" }}>
-				<FontAwesomeIcon
-					icon={item.icon}
-					className="text-xl text-white"
-					style={{
-						filter: `drop-shadow(0 0 6px ${item.glow})`,
-					}}
-				/>
-			</span>
-		</motion.span>
-	);
-};
 
 const Sidebar = () => {
 	const [activeIndex, setActiveIndex] = useState(0);
@@ -180,7 +128,9 @@ const Sidebar = () => {
 								/>
 
 								<Icon3D
-									item={item}
+									icon={item.icon}
+									depth={item.depth}
+									glow={item.glow}
 									active={active}
 									reduceMotion={reduceMotion}
 								/>
