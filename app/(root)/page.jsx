@@ -357,7 +357,7 @@ const MyPage = () => {
 							<Image
 								src={ProjectAll}
 								fill
-								sizes="(max-width: 768px) 80vw, 30vw"
+								sizes="100vw"
 								className="object-cover"
 								alt="Ravindu Setup"
 								placeholder="blur"
