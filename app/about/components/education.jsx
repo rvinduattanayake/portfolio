@@ -13,6 +13,8 @@ import {
 	faChevronDown,
 	faChevronUp,
 	faXmark,
+	faChevronLeft,
+	faChevronRight,
 } from "@fortawesome/free-solid-svg-icons";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
@@ -76,12 +78,20 @@ function Wrapper({ children }) {
 	);
 }
 
-// Year-grouped list of cards with optional photos, collapsed to the first 6 entries.
+// Cards show at most this many photo thumbnails; the rest open in the lightbox
+const MAX_THUMBS = 4;
+
+// Year-grouped list of cards with optional photos, collapsed to the first `initialCount` entries.
 // With `twoColumns`, cards flow into two masonry-style columns on md+ screens.
-function TimelineList({ items, onPhotoClick, twoColumns = false }) {
+function TimelineList({
+	items,
+	onPhotoClick,
+	twoColumns = false,
+	initialCount = 6,
+}) {
 	const [isExpanded, setIsExpanded] = useState(false);
-	const visible = isExpanded ? items : items.slice(0, 6);
-	const hasMore = items.length > 6;
+	const visible = isExpanded ? items : items.slice(0, initialCount);
+	const hasMore = items.length > initialCount;
 
 	return (
 		<div className="relative">
@@ -153,46 +163,48 @@ function TimelineList({ items, onPhotoClick, twoColumns = false }) {
 										</div>
 									</div>
 									{achievement.photos && (
-										<div className="grid grid-cols-2 gap-3 mt-4">
-											{achievement.photos.map(
-												(photo, i) => (
-													<button
-														key={i}
-														type="button"
-														onClick={() =>
-															onPhotoClick(
-																photo,
-															)
-														}
-														className={`relative overflow-hidden rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-															i === 0 &&
-															achievement.photos.length % 2 === 1
-																? "col-span-2 aspect-video"
-																: (photo.portrait ?? achievement.portrait)
-																	? "aspect-[3/4]"
-																	: "aspect-[4/3]"
-														}`}
-														aria-label={`View photo: ${photo.caption}`}>
-														<Image
-															src={
-																photo.src
+										<div className="grid grid-cols-4 gap-2 mt-4">
+											{achievement.photos
+												.slice(0, MAX_THUMBS)
+												.map((photo, i) => {
+													const hidden =
+														achievement.photos.length -
+														MAX_THUMBS;
+													const showMore =
+														i === MAX_THUMBS - 1 &&
+														hidden > 0;
+													return (
+														<button
+															key={i}
+															type="button"
+															onClick={() =>
+																onPhotoClick(
+																	achievement.photos,
+																	i,
+																)
 															}
-															alt={
-																photo.caption
-															}
-															fill
-															sizes={
-																i === 0 &&
-																achievement.photos.length % 2 === 1
-																	? "(max-width: 768px) 100vw, 50vw"
-																	: "(max-width: 768px) 50vw, 25vw"
-															}
-															placeholder="blur"
-															className="object-cover hover:scale-110 transition-transform duration-300"
-														/>
-													</button>
-												),
-											)}
+															className="relative aspect-square overflow-hidden rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+															aria-label={
+																showMore
+																	? `View all ${achievement.photos.length} photos`
+																	: `View photo: ${photo.caption}`
+															}>
+															<Image
+																src={photo.src}
+																alt={photo.caption}
+																fill
+																sizes="(max-width: 768px) 25vw, 12vw"
+																placeholder="blur"
+																className="object-cover hover:scale-110 transition-transform duration-300"
+															/>
+															{showMore && (
+																<span className="absolute inset-0 flex items-center justify-center bg-black/60 text-lg font-semibold text-white">
+																	+{hidden + 1}
+																</span>
+															)}
+														</button>
+													);
+												})}
 										</div>
 									)}
 								</div>
@@ -222,7 +234,7 @@ function TimelineList({ items, onPhotoClick, twoColumns = false }) {
 						<span>
 							{isExpanded
 								? `Show Less`
-								: `Show ${items.length - 6} More`}
+								: `Show ${items.length - initialCount} More`}
 						</span>
 						<FontAwesomeIcon
 							icon={
@@ -240,15 +252,29 @@ function TimelineList({ items, onPhotoClick, twoColumns = false }) {
 }
 
 export default function Education() {
-	const [activePhoto, setActivePhoto] = useState(null);
+	// Lightbox: the photo set of the clicked card and the index being viewed
+	const [lightbox, setLightbox] = useState(null);
+	const openLightbox = (photos, index) => setLightbox({ photos, index });
+	const closeLightbox = () => setLightbox(null);
+	const step = (delta) =>
+		setLightbox((lb) => ({
+			...lb,
+			index: (lb.index + delta + lb.photos.length) % lb.photos.length,
+		}));
+	const activePhoto = lightbox ? lightbox.photos[lightbox.index] : null;
+	const hasMultiple = lightbox?.photos.length > 1;
 
-	// Close the photo lightbox with the Escape key
+	// Keyboard: Escape closes, arrow keys browse
 	useEffect(() => {
-		if (!activePhoto) return;
-		const onKey = (e) => e.key === "Escape" && setActivePhoto(null);
+		if (!lightbox) return;
+		const onKey = (e) => {
+			if (e.key === "Escape") closeLightbox();
+			else if (e.key === "ArrowRight") step(1);
+			else if (e.key === "ArrowLeft") step(-1);
+		};
 		window.addEventListener("keydown", onKey);
 		return () => window.removeEventListener("keydown", onKey);
-	}, [activePhoto]);
+	}, [lightbox]);
 
 	const educationHistory = [
 		{
@@ -317,7 +343,6 @@ export default function Education() {
 				subtitle: "Actively participated in the ArtScape painting event organized by SLIIT Uni, Kurunegala Center",
 				date: "2025",
 				color: "from-pink-400 to-rose-600",
-				portrait: true,
 				photos: [
 					{ src: Paint1, caption: "Painting a coconut shell at ArtScape 2025" },
 					{ src: Paint2, caption: "With fellow participants at ArtScape 2025" },
@@ -372,12 +397,12 @@ export default function Education() {
 					{ src: Cric2, caption: "Batting at BLAZE Battle 2023" },
 					{ src: Cric3, caption: "With my batting partner at BLAZE Battle 2023" },
 					{ src: Cric4, caption: "With my batting partner at BLAZE Battle 2023" },
-					{ src: C1, caption: "Bowling at BLAZE Battle 2023", portrait: true },
-					{ src: C2, caption: "Bowling at BLAZE Battle 2023", portrait: true },
-					{ src: C3, caption: "Bowling at BLAZE Battle 2023", portrait: true },
-					{ src: C4, caption: "Bowling at BLAZE Battle 2023", portrait: true },
-					{ src: C5, caption: "Bowling at BLAZE Battle 2023", portrait: true },
-					{ src: C6, caption: "Bowling at BLAZE Battle 2023", portrait: true },
+					{ src: C1, caption: "Bowling at BLAZE Battle 2023" },
+					{ src: C2, caption: "Bowling at BLAZE Battle 2023" },
+					{ src: C3, caption: "Bowling at BLAZE Battle 2023" },
+					{ src: C4, caption: "Bowling at BLAZE Battle 2023" },
+					{ src: C5, caption: "Bowling at BLAZE Battle 2023" },
+					{ src: C6, caption: "Bowling at BLAZE Battle 2023" },
 				],
 			},
 		],
@@ -557,7 +582,8 @@ export default function Education() {
 
 							<TimelineList
 								items={achievements}
-								onPhotoClick={setActivePhoto}
+								onPhotoClick={openLightbox}
+								initialCount={4}
 							/>
 					</motion.div>
 				</div>
@@ -576,7 +602,7 @@ export default function Education() {
 					</p>
 					<TimelineList
 						items={activities}
-						onPhotoClick={setActivePhoto}
+						onPhotoClick={openLightbox}
 						twoColumns
 					/>
 				</motion.div>
@@ -592,13 +618,13 @@ export default function Education() {
 								initial={{ opacity: 0 }}
 								animate={{ opacity: 1 }}
 								exit={{ opacity: 0 }}
-								onClick={() => setActivePhoto(null)}
+								onClick={closeLightbox}
 								role="dialog"
 								aria-modal="true"
 								aria-label={activePhoto.caption}>
 								<button
 									type="button"
-									onClick={() => setActivePhoto(null)}
+									onClick={closeLightbox}
 									className="absolute top-4 right-4 text-white p-2"
 									aria-label="Close photo">
 									<FontAwesomeIcon
@@ -606,6 +632,36 @@ export default function Education() {
 										className="h-6 w-6"
 									/>
 								</button>
+								{hasMultiple && (
+									<>
+										<button
+											type="button"
+											onClick={(e) => {
+												e.stopPropagation();
+												step(-1);
+											}}
+											className="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 z-10 rounded-full bg-white/10 p-3 text-white hover:bg-white/25"
+											aria-label="Previous photo">
+											<FontAwesomeIcon
+												icon={faChevronLeft}
+												className="h-5 w-5"
+											/>
+										</button>
+										<button
+											type="button"
+											onClick={(e) => {
+												e.stopPropagation();
+												step(1);
+											}}
+											className="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 z-10 rounded-full bg-white/10 p-3 text-white hover:bg-white/25"
+											aria-label="Next photo">
+											<FontAwesomeIcon
+												icon={faChevronRight}
+												className="h-5 w-5"
+											/>
+										</button>
+									</>
+								)}
 								<motion.figure
 									className="max-w-4xl w-full"
 									initial={{ scale: 0.95 }}
@@ -617,10 +673,15 @@ export default function Education() {
 										alt={activePhoto.caption}
 										placeholder="blur"
 										sizes="(max-width: 896px) 100vw, 896px"
-										className="w-full h-auto rounded-lg"
+										className="w-full h-auto max-h-[80vh] object-contain rounded-lg"
 									/>
 									<figcaption className="text-white text-center mt-3">
 										{activePhoto.caption}
+										{hasMultiple && (
+											<span className="block text-sm text-white/60 mt-1">
+												{lightbox.index + 1} / {lightbox.photos.length}
+											</span>
+										)}
 									</figcaption>
 								</motion.figure>
 							</motion.div>
