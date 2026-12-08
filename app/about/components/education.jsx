@@ -76,22 +76,28 @@ function Wrapper({ children }) {
 	);
 }
 
-// Year-grouped list of cards with optional photos, collapsed to the first 6 entries
-function TimelineList({ items, onPhotoClick }) {
+// Year-grouped list of cards with optional photos, collapsed to the first 6 entries.
+// With `twoColumns`, cards flow into two masonry-style columns on md+ screens.
+function TimelineList({ items, onPhotoClick, twoColumns = false }) {
 	const [isExpanded, setIsExpanded] = useState(false);
 	const visible = isExpanded ? items : items.slice(0, 6);
 	const hasMore = items.length > 6;
 
 	return (
 		<div className="relative">
-			<div className="space-y-4">
+			<div
+				className={
+					twoColumns ? "md:columns-2 md:gap-8" : "space-y-4"
+				}>
 				{/* Show visible achievements */}
 				<AnimatePresence>
 					{visible.map(
 						(achievement, index) => (
 							<motion.div
 								key={`${achievement.year}-${index}`}
-								className="group"
+								className={`group ${
+									twoColumns ? "break-inside-avoid mb-4" : ""
+								}`}
 								initial={{ opacity: 0, y: 20 }}
 								animate={{ opacity: 1, y: 0 }}
 								exit={{ opacity: 0, y: -20 }}
@@ -553,19 +559,27 @@ export default function Education() {
 								items={achievements}
 								onPhotoClick={setActivePhoto}
 							/>
-
-							<h2 className="font-semibold text-xl mt-12">
-								Extra-Curricular Activities
-							</h2>
-							<p className="text-md font-normal mb-3 md:mb-6">
-								Sports, clubs and events I took part in beyond my studies.
-							</p>
-							<TimelineList
-								items={activities}
-								onPhotoClick={setActivePhoto}
-							/>
 					</motion.div>
 				</div>
+				{/* Extra-Curricular Activities - full width below */}
+				<motion.div
+					className="px-5"
+					initial={{ opacity: 0, y: 30 }}
+					whileInView={{ opacity: 1, y: 0 }}
+					viewport={{ once: true }}
+					transition={{ duration: 0.6 }}>
+					<h2 className="font-semibold text-xl">
+						Extra-Curricular Activities
+					</h2>
+					<p className="text-md font-normal mb-3 md:mb-6">
+						Sports, clubs and events I took part in beyond my studies.
+					</p>
+					<TimelineList
+						items={activities}
+						onPhotoClick={setActivePhoto}
+						twoColumns
+					/>
+				</motion.div>
 			</section>
 
 			{/* Photo lightbox (portalled to body so it covers the whole viewport) */}
