@@ -46,7 +46,7 @@ export default function Page() {
 								fill
 								placeholder="blur"
 								className="object-cover"
-								sizes="(max-width: 768px) 80vw, 30vw"
+								sizes="100vw"
 							/>
 						</motion.div>
 					</div>

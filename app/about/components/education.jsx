@@ -25,17 +25,21 @@ import Csr2 from "@/public/image/csr/csr-2.jpg";
 import Csr3 from "@/public/image/csr/csr-3.jpg";
 import Csr4 from "@/public/image/csr/csr-4.jpg";
 import Csr5 from "@/public/image/csr/csr-5.jpg";
+import Csr6 from "@/public/image/csr/csr-6.jpg";
 import Interact1 from "@/public/image/interact/int-1.jpg";
 import Interact2 from "@/public/image/interact/int-2.jpg";
 import Interact3 from "@/public/image/interact/int-3.jpg";
+import Interact4 from "@/public/image/interact/int-4.jpg";
 import Cert1 from "@/public/image/certificate/cert-1.jpg";
 import Sil1 from "@/public/image/sil/sil-1.jpg";
+import Sil2 from "@/public/image/sil/sil-2.jpg";
+import Sil3 from "@/public/image/sil/sil-3.jpg";
 import Paint1 from "@/public/image/painting/paint-1.JPG";
 import Paint2 from "@/public/image/painting/paint-2.JPG";
+import Paint3 from "@/public/image/painting/paint-3.jpg";
 import Cri1 from "@/public/image/cricket/cri-1.jpg";
 import Cri2 from "@/public/image/cricket/cri-2.jpg";
 import Cri3 from "@/public/image/cricket/cri-3.jpg";
-import Cri4 from "@/public/image/cricket/cri-4.JPG";
 import Cri5 from "@/public/image/cricket/cri-5.JPEG";
 import Cri6 from "@/public/image/cricket/cri-6.JPEG";
 import Cri7 from "@/public/image/cricket/cri-7.jpeg";
@@ -43,7 +47,6 @@ import Cri8 from "@/public/image/cricket/cri-8.jpeg";
 import Cric1 from "@/public/image/cricket/cric-1.jpg";
 import Cric2 from "@/public/image/cricket/cric-2.jpg";
 import Cric3 from "@/public/image/cricket/cric-3.jpg";
-import Cric4 from "@/public/image/cricket/cric-4.jpg";
 import C1 from "@/public/image/cricket/c-1.jpg";
 import C2 from "@/public/image/cricket/c-2.jpg";
 import C3 from "@/public/image/cricket/c-3.jpg";
@@ -221,7 +224,7 @@ export default function Education() {
 			institution: "SLIIT City Uni",
 			subtitle: "Higher Diploma in Information Technology (HDIT)",
 			description:
-				"Completed my Higher Diploma in Information Technology, building on the foundation from my Foundation Certificate and deepening my expertise in software engineering and systems development. As part of the Professional Skills module, I led our team \"Helping Hands\" as group leader for CSR IT Day 2026 at Malagane Maha Vidyalaya, Wariyapola, where I conducted an interactive session on IoT and the Smart World.",
+				"Completed my Higher Diploma in Information Technology, building on the foundation from my Foundation Certificate and deepening my expertise in software engineering and systems development.",
 		},
 		{
 			period: "Feb 2024 - Nov 2024",
@@ -238,6 +241,40 @@ export default function Education() {
 				"Completed my primary and secondary education, building the foundational academic base that led into pursuing further studies in Information Technology.",
 		},
 	];
+	// Modules covered in the HDIT programme at SLIIT City Uni
+	const hditModules = [
+		{
+			year: "Year 1",
+			modules: [
+				"Introduction to Programming (C / C++)",
+				"Computing Fundamentals",
+				"Data Communications & Computer Networks",
+				"Business English & Communication Skills",
+				"Mathematics for Computing",
+				"Object Oriented Programming (Java)",
+				"Web Application Development",
+				"Software Engineering",
+				"Database Management Systems",
+				"Emerging Technologies and Frameworks",
+			],
+		},
+		{
+			year: "Year 2",
+			modules: [
+				"Operating Systems",
+				"Probability and Statistics",
+				"Data Communications & Computer Networks II",
+				"Data Structures and Algorithms",
+				"Human Computer Interaction",
+				"Design & Analysis of Algorithms",
+				"Professional Skills",
+				"Computer Security",
+				"Project & Professional Practice",
+				"Data Systems",
+				"Employability Skills Development",
+			],
+		},
+	];
 	const achievementsByYear = {
 		2026: [
 			{
@@ -252,6 +289,7 @@ export default function Education() {
 					{ src: Csr3, caption: "Interactive IoT & Smart World session" },
 					{ src: Csr4, caption: "Distributing gifts to the school children" },
 					{ src: Csr5, caption: "Delivering the Vote of Thanks" },
+					{ src: Csr6, caption: "Malagane Maha Vidyalaya, Wariyapola" },
 				],
 			},
 			{
@@ -285,6 +323,7 @@ export default function Education() {
 				photos: [
 					{ src: Paint1, caption: "Painting a coconut shell at ArtScape 2025" },
 					{ src: Paint2, caption: "With fellow participants at ArtScape 2025" },
+					{ src: Paint3, caption: "Painted coconut shells from ArtScape 2025" },
 				],
 			},
 			{
@@ -319,7 +358,6 @@ export default function Education() {
 					{ src: Cri1, caption: "Batting at the Annual Cricket Tournament 2024" },
 					{ src: Cri2, caption: "Team huddle on the field" },
 					{ src: Cri3, caption: "Cheering on the team" },
-					{ src: Cri4, caption: "With the players at the tournament" },
 				],
 			},
 		],
@@ -335,7 +373,6 @@ export default function Education() {
 					{ src: Cric1, caption: "Batting at BLAZE Battle 2023" },
 					{ src: Cric2, caption: "Batting at BLAZE Battle 2023" },
 					{ src: Cric3, caption: "With my batting partner at BLAZE Battle 2023" },
-					{ src: Cric4, caption: "With my batting partner at BLAZE Battle 2023" },
 					{ src: C1, caption: "Bowling at BLAZE Battle 2023" },
 					{ src: C2, caption: "Bowling at BLAZE Battle 2023" },
 					{ src: C3, caption: "Bowling at BLAZE Battle 2023" },
@@ -368,6 +405,7 @@ export default function Education() {
 				photos: [
 					{ src: Interact1, caption: "Carrying the Interact Club banner at the Walk of Fame 2017" },
 					{ src: Interact3, caption: "Walking with fellow Interactors at the Walk of Fame 2017" },
+					{ src: Interact4, caption: "Holding the Interact Club banner at the Walk of Fame 2017" },
 				],
 			},
 			{
@@ -392,6 +430,8 @@ export default function Education() {
 				color: "from-orange-400 to-red-500",
 				photos: [
 					{ src: Sil1, caption: "Taking part in the college Wesak Perahera" },
+					{ src: Sil2, caption: "Carrying Buddhist flags with fellow students at the Wesak Perahera" },
+					{ src: Sil3, caption: "Buddhist flags decorating the college for Wesak" },
 				],
 			},
 			{
@@ -503,6 +543,33 @@ export default function Education() {
 								</p>
 							</div>
 						))}
+					</div>
+					{/* HDIT modules, full width under the education entries */}
+					<div className="mt-8 rounded-2xl border border-white/30 bg-white/20 backdrop-blur-md p-5 md:p-6 shadow-lg">
+						<h3 className="font-semibold text-lg">
+							HDIT Modules - SLIIT City Uni
+						</h3>
+						<p className="text-sm text-gray-500 mb-4">
+							Modules I completed in the Higher Diploma in Information Technology.
+						</p>
+						<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+							{hditModules.map((group) => (
+								<div key={group.year}>
+									<h4 className="text-sm font-semibold uppercase tracking-wider text-gray-500 mb-3">
+										{group.year}
+									</h4>
+									<ul className="flex flex-wrap gap-2">
+										{group.modules.map((module) => (
+											<li
+												key={module}
+												className="rounded-full border border-gray-300/60 px-3 py-1 text-sm">
+												{module}
+											</li>
+										))}
+									</ul>
+								</div>
+							))}
+						</div>
 					</div>
 				</motion.div>
 				{/* Achievements - full width */}
