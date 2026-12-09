@@ -3,10 +3,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Button from "@/components/Button";
-import Image from "next/image";
 
 // images
-import ProjectAll from "@/public/image/projects.jpg";
+import ProjectsClip from "@/components/ProjectsClip";
 
 import Hr from "@/components/Hr";
 import ProjectCard from "./components/ProjectCard";
@@ -40,14 +39,7 @@ export default function Page() {
 							animate={{ scale: 1.6 }}
 							transition={{ duration: 1, ease: "circOut" }}
 							className="relative bg-slate-300 rounded-sm h-[400px] md:h-[600px] w-[80vw] md:w-[30vw] grayscale hover:grayscale-0 ">
-							<Image
-								src={ProjectAll}
-								alt="Ravindu"
-								fill
-								placeholder="blur"
-								className="object-cover"
-								sizes="100vw"
-							/>
+							<ProjectsClip />
 						</motion.div>
 					</div>
 					<div className="z-10 w-full absolute md:w-auto md:left-[10%] top-[60%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-10 pt-4 backdrop-filter backdrop-blur-sm md:backdrop-blur-none md:backdrop-filter-none bg-gray-100 bg-opacity-50 md:bg-transparent md:pt-0">

@@ -113,11 +113,11 @@ export default function About() {
 						Ravindu
 					</h2>
 					<p className="text-gray-600 text-justify title text-lg leading-relaxed">
-						I am a{" "}
+						I am an undergraduate specializing in{" "}
 						<span className="text-black font-medium">
-							Computer Science and Software Engineering
-						</span>{" "}
-						undergraduate with a strong passion about IT, and a keen
+							Computer Science
+						</span>
+						, with a strong passion for IT, and a keen
 						interest in{" "}
 						<span className="text-black font-medium">
 							full-stack web development
@@ -128,7 +128,7 @@ export default function About() {
 						<br />
 						I enjoy learning new technologies, taking on hands-on
 						projects, and continuously sharpening my skills as I
-						work toward becoming a well-rounded software engineer.
+						grow as a computer scientist.
 					</p>
 				</motion.div>
 			</div>

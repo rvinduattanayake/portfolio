@@ -13,15 +13,15 @@ import Button from "@/components/Button";
 import Me from "@/public/image/alvalen-front.jpeg";
 import MeAbout from "@/public/image/me2.jpeg";
 import Setup from "@/public/image/setup.jpeg";
-import ProjectAll from "@/public/image/projects.jpg";
+import ProjectsClip from "@/components/ProjectsClip";
 import Hr from "@/components/Hr";
 // icons
 import Icon3D from "@/components/Icon3D";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { faDiscord } from "@fortawesome/free-brands-svg-icons";
-import { faEnvelope, faChevronDown } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+import ScrollArrow from "@/components/ScrollArrow";
 
 const contactLinks = [
 	{
@@ -66,7 +66,7 @@ const contactLinks = [
 	},
 ];
 
-function ContactIcon3D({ link, reduceMotion }) {
+function ContactIcon3D({ link, reduceMotion, spinDelay }) {
 	return (
 		<motion.a
 			href={link.href}
@@ -106,6 +106,8 @@ function ContactIcon3D({ link, reduceMotion }) {
 				glow={link.glow}
 				reduceMotion={reduceMotion}
 				sizeClass="text-3xl"
+				spinAlways
+				spinDelay={spinDelay}
 			/>
 
 			{/* Name tooltip */}
@@ -126,7 +128,6 @@ function ContactIcon3D({ link, reduceMotion }) {
 
 function ScrollIndicator() {
 	const [dismissed, setDismissed] = useState(false);
-	const reduceMotion = useReducedMotion();
 
 	useEffect(() => {
 		const handleScroll = () => {
@@ -140,30 +141,11 @@ function ScrollIndicator() {
 		<AnimatePresence>
 			{!dismissed && (
 				<motion.div
-					aria-hidden="true"
-					className="fixed bottom-8 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center text-gray-500"
+					className="fixed bottom-6 left-1/2 -translate-x-1/2 z-30"
 					initial={{ opacity: 0 }}
 					animate={{ opacity: 1, transition: { duration: 0.6, delay: 1.2 } }}
 					exit={{ opacity: 0, transition: { duration: 0.4 } }}>
-					{/* Two chevrons that slide down and fade in a staggered loop */}
-					{[0, 1].map((i) => (
-						<motion.span
-							key={i}
-							className={`flex ${i === 1 ? "-mt-3" : ""}`}
-							animate={
-								reduceMotion
-									? { opacity: 1 }
-									: { y: [-6, 6], opacity: [0, 1, 0] }
-							}
-							transition={{
-								duration: 1.6,
-								repeat: Infinity,
-								ease: "easeInOut",
-								delay: i * 0.25,
-							}}>
-							<FontAwesomeIcon icon={faChevronDown} className="text-2xl" />
-						</motion.span>
-					))}
+					<ScrollArrow />
 				</motion.div>
 			)}
 		</AnimatePresence>
@@ -213,7 +195,7 @@ const MyPage = () => {
 								delay: 0.3,
 								type: "spring",
 							}}>
-							Computer Science & Software Engineering Student
+							Computer Science Undergraduate
 						</motion.h1>
 						<motion.p
 							className="title text-md 2xl:text-xl mt-4 tracking-wider text-gray-500 leading-[1.7rem]"
@@ -223,9 +205,8 @@ const MyPage = () => {
 								delay: 0.4,
 								type: "spring",
 							}}>
-							Hi! I&rsquo;am Ravindu, a Computer Science and
-							Software Engineering undergraduate student with a
-							strong interest in full-stack web development and
+							Hi! I&rsquo;m Ravindu, a Computer Science undergraduate
+							with a strong interest in full-stack web development and
 							building reliable, scalable systems.
 						</motion.p>
 						<motion.div
@@ -360,14 +341,7 @@ const MyPage = () => {
 								stiffness: 100,
 								damping: 20,
 							}}>
-							<Image
-								src={ProjectAll}
-								fill
-								sizes="100vw"
-								className="object-cover"
-								alt="Ravindu Setup"
-								placeholder="blur"
-							/>
+							<ProjectsClip />
 						</motion.div>
 					</div>
 					<div className="z-10 w-full absolute md:w-auto  md:left-[10%] top-[60%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-10 py-5">
@@ -492,6 +466,7 @@ const MyPage = () => {
 									<ContactIcon3D
 										link={link}
 										reduceMotion={reduceMotion}
+										spinDelay={index * 0.3}
 									/>
 								</motion.div>
 							))}

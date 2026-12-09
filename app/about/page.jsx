@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import Button from "@/components/Button";
+import ScrollArrow from "@/components/ScrollArrow";
 import Image from "next/image";
 import FixedButton from "@/components/FixedButton";
 
@@ -55,24 +55,26 @@ export default function Page() {
 						</h1>
 						<Hr />
 						<p className="title text-xl mt-4 tracking-wider text-gray-900 leading-[1.7rem] mb-5 ">
-							A brief introduction my journey as a{" "}
+							A brief introduction to my journey as a{" "}
 							<span className="bg-transparent md:bg-gray-100 bg-opacity-50 xl:bg-transparent">
-								software engineer.
+								Computer Science undergraduate.
 							</span>
 						</p>
-						<motion.div
+						<motion.button
+							type="button"
+							aria-label="Scroll down to Who Am I"
 							initial={{ opacity: 0 }}
 							animate={{ opacity: 1 }}
 							transition={{ duration: 0.5, ease: "circOut" }}
 							onClick={() => {
 								window.scrollTo({
-									top: 1000,
+									top: window.innerHeight,
 									behavior: "smooth",
 								});
 							}}
-							className="mb-3">
-							<Button variation="primary">Scroll Down</Button>
-						</motion.div>
+							className="mb-3 py-2">
+							<ScrollArrow />
+						</motion.button>
 					</div>
 				</div>
 				{/* end hero */}

@@ -28,7 +28,7 @@ export const metadata = {
 	title: "Ravindu | Portfolio",
 
 	description:
-		"Ravindu, a Computer Science and Software Engineering undergraduate student with a strong interest in full-stack web development.",
+		"Ravindu, a Computer Science undergraduate with a strong interest in full-stack web development.",
 
 	author: "Ravindu Attanayake",
 	siteUrl: "https://www.alvalens.my.id",
@@ -37,7 +37,6 @@ export const metadata = {
 	keywords: [
 		"ravindu",
 		"ravindu attanayake",
-		"software engineering student",
 		"computer science student",
 		"full stack developer",
 	],
@@ -64,7 +63,7 @@ const jsonLd = {
 	"@type": "Person",
 	name: "Ravindu Attanayake",
 	url: "https://www.alvalens.my.id",
-	jobTitle: "Computer Science & Software Engineering Student",
+	jobTitle: "Computer Science Undergraduate",
 	sameAs: [
 		"https://github.com/rvinduattanayake",
 		"https://www.linkedin.com/in/ravindu02",
