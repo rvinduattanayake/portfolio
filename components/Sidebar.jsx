@@ -7,7 +7,7 @@ import {
 	faEnvelope,
 } from "@fortawesome/free-solid-svg-icons";
 import { motion, useReducedMotion } from "framer-motion";
-import Icon3D from "@/components/Icon3D";
+import Icon3DModel from "@/components/Icon3DModel";
 
 const navItems = [
 	{
@@ -16,7 +16,7 @@ const navItems = [
 		label: "Go to Home section",
 		anchor: "home",
 		face: "from-sky-300 to-blue-600",
-		depth: "text-blue-900",
+		color: "#38bdf8",
 		glow: "rgba(59,130,246,0.55)",
 	},
 	{
@@ -25,7 +25,7 @@ const navItems = [
 		label: "Go to About section",
 		anchor: "about",
 		face: "from-emerald-300 to-teal-600",
-		depth: "text-teal-900",
+		color: "#34d399",
 		glow: "rgba(20,184,166,0.55)",
 	},
 	{
@@ -34,7 +34,7 @@ const navItems = [
 		label: "Go to Projects section",
 		anchor: "projects",
 		face: "from-amber-200 to-orange-500",
-		depth: "text-orange-900",
+		color: "#fbbf24",
 		glow: "rgba(249,115,22,0.55)",
 	},
 	{
@@ -43,7 +43,7 @@ const navItems = [
 		label: "Go to Contact section",
 		anchor: "contact",
 		face: "from-fuchsia-300 to-purple-600",
-		depth: "text-purple-900",
+		color: "#e879f9",
 		glow: "rgba(168,85,247,0.55)",
 	},
 ];
@@ -127,14 +127,28 @@ const Sidebar = () => {
 									}}
 								/>
 
-								<Icon3D
-									icon={item.icon}
-									depth={item.depth}
-									glow={item.glow}
-									active={active}
-									reduceMotion={reduceMotion}
-									spinAlways
-								/>
+								{/* Solid 3D model of the icon, spinning all the time */}
+								<motion.span
+									variants={{
+										rest: { scale: active ? 1.1 : 1 },
+										hover: { scale: 1.2 },
+									}}
+									transition={{
+										type: "spring",
+										stiffness: 260,
+										damping: 18,
+									}}
+									className="relative z-10 flex"
+									style={{
+										filter: `drop-shadow(0 0 6px ${item.glow})`,
+									}}>
+									<Icon3DModel
+										icon={item.icon}
+										color={item.color}
+										size={40}
+										reduceMotion={reduceMotion}
+									/>
+								</motion.span>
 
 								{/* Name tooltip */}
 								<motion.span

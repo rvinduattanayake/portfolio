@@ -3,7 +3,10 @@ import { motion } from "framer-motion";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
-import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
+import {
+	faArrowUpRightFromSquare,
+	faBook,
+} from "@fortawesome/free-solid-svg-icons";
 import FixedButon from "@/components/FixedButton";
 import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
 import Projects from "@/json/data.json";
@@ -97,6 +100,19 @@ export default function Page() {
 													<a href={project.code} title="Link to GitHub">
 														<FontAwesomeIcon
 															icon={faGithub}
+															className="text-xl mr-2"
+														/>
+													</a>
+												)}
+												{!project.code && project.report && (
+													<a
+														href={project.report}
+														target="_blank"
+														rel="noopener noreferrer"
+														title="Read the research report (PDF)"
+														aria-label={`Read the ${project.title} report (PDF)`}>
+														<FontAwesomeIcon
+															icon={faBook}
 															className="text-xl mr-2"
 														/>
 													</a>

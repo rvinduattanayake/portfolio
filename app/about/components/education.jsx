@@ -30,6 +30,8 @@ import Interact1 from "@/public/image/interact/int-1.jpg";
 import Interact2 from "@/public/image/interact/int-2.jpg";
 import Interact3 from "@/public/image/interact/int-3.jpg";
 import Interact4 from "@/public/image/interact/int-4.jpg";
+import Interact5 from "@/public/image/interact/int-5.jpg";
+import Interact6 from "@/public/image/interact/int-6.jpg";
 import Cert1 from "@/public/image/certificate/cert-1.jpg";
 import Sil1 from "@/public/image/sil/sil-1.jpg";
 import Sil2 from "@/public/image/sil/sil-2.jpg";
@@ -377,6 +379,8 @@ export default function Education() {
 				color: "from-purple-400 to-pink-600",
 				photos: [
 					{ src: Interact2, caption: "At the Interact Club installation ceremony" },
+					{ src: Interact5, caption: "Dressed for the Interact Club installation ceremony" },
+					{ src: Interact6, caption: "With a fellow Interactor at the installation ceremony" },
 				],
 			},
 		],

@@ -19,6 +19,7 @@ const Icon3D = ({
 	reduceMotion = false,
 	sizeClass = "text-xl",
 	spinAlways = false,
+	spinDelay = 0,
 }) => {
 	const continuousSpin = spinAlways && !reduceMotion;
 
@@ -73,7 +74,12 @@ const Icon3D = ({
 	return (
 		<motion.span
 			animate={{ rotateY: 360 }}
-			transition={{ duration: 3, ease: "linear", repeat: Infinity }}
+			transition={{
+				duration: 3,
+				ease: "linear",
+				repeat: Infinity,
+				delay: spinDelay,
+			}}
 			className="relative z-10 flex items-center justify-center"
 			style={{ transformStyle: "preserve-3d" }}>
 			{icon3d}
