@@ -127,8 +127,7 @@ export default function About() {
 						<br />
 						<br />
 						I enjoy learning new technologies, taking on hands-on
-						projects, and continuously sharpening my skills as I
-						grow as a computer scientist.
+						projects, and continuously sharpening my skills.
 					</p>
 				</motion.div>
 			</div>

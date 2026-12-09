@@ -55,9 +55,10 @@ export default function Page() {
 						</h1>
 						<Hr />
 						<p className="title text-xl mt-4 tracking-wider text-gray-900 leading-[1.7rem] mb-5 ">
-							A brief introduction to my journey as a{" "}
+							A brief introduction to my journey
+							<br />
 							<span className="bg-transparent md:bg-gray-100 bg-opacity-50 xl:bg-transparent">
-								Computer Science undergraduate.
+								as a Computer Science undergraduate.
 							</span>
 						</p>
 						<motion.button
