@@ -133,6 +133,7 @@ const Sidebar = () => {
 									glow={item.glow}
 									active={active}
 									reduceMotion={reduceMotion}
+									spinAlways
 								/>
 
 								{/* Name tooltip */}
