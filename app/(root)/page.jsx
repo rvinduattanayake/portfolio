@@ -20,7 +20,8 @@ import Icon3D from "@/components/Icon3D";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { faDiscord } from "@fortawesome/free-brands-svg-icons";
-import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+import { faEnvelope, faChevronDown } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const contactLinks = [
 	{
@@ -125,6 +126,7 @@ function ContactIcon3D({ link, reduceMotion }) {
 
 function ScrollIndicator() {
 	const [dismissed, setDismissed] = useState(false);
+	const reduceMotion = useReducedMotion();
 
 	useEffect(() => {
 		const handleScroll = () => {
@@ -138,26 +140,30 @@ function ScrollIndicator() {
 		<AnimatePresence>
 			{!dismissed && (
 				<motion.div
-					className="fixed bottom-8 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-3"
+					aria-hidden="true"
+					className="fixed bottom-8 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center text-gray-500"
 					initial={{ opacity: 0 }}
 					animate={{ opacity: 1, transition: { duration: 0.6, delay: 1.2 } }}
 					exit={{ opacity: 0, transition: { duration: 0.4 } }}>
-					<span className="text-[10px] uppercase tracking-[4px] text-gray-500 font-medium">
-						Scroll
-					</span>
-					<motion.div
-						className="w-[1.5px] h-14 bg-gray-500 origin-top"
-						animate={{
-							scaleY: [0, 1, 1],
-							opacity: [0, 1, 0],
-						}}
-						transition={{
-							duration: 2,
-							repeat: Infinity,
-							ease: "easeInOut",
-							times: [0, 0.5, 1],
-						}}
-					/>
+					{/* Two chevrons that slide down and fade in a staggered loop */}
+					{[0, 1].map((i) => (
+						<motion.span
+							key={i}
+							className={`flex ${i === 1 ? "-mt-3" : ""}`}
+							animate={
+								reduceMotion
+									? { opacity: 1 }
+									: { y: [-6, 6], opacity: [0, 1, 0] }
+							}
+							transition={{
+								duration: 1.6,
+								repeat: Infinity,
+								ease: "easeInOut",
+								delay: i * 0.25,
+							}}>
+							<FontAwesomeIcon icon={faChevronDown} className="text-2xl" />
+						</motion.span>
+					))}
 				</motion.div>
 			)}
 		</AnimatePresence>
