@@ -10,12 +10,19 @@ import { useEffect, useRef } from "react";
 export default function Icon3DModel({
 	icon,
 	color = "#60a5fa",
+	rimColor = color,
+	metalness = 0.35,
+	roughness = 0.3,
 	size = 40,
 	spinSeconds = 4,
 	reduceMotion = false,
 	minWidth = 768,
 }) {
 	const hostRef = useRef(null);
+	// Live three.js objects, so colour changes (e.g. a theme switch) don't rebuild the scene.
+	const sceneRef = useRef(null);
+	const colorsRef = useRef({ color, rimColor, metalness, roughness });
+	colorsRef.current = { color, rimColor, metalness, roughness };
 
 	useEffect(() => {
 		const host = hostRef.current;
@@ -51,10 +58,11 @@ export default function Icon3DModel({
 			});
 			geometry.center();
 
+			const initial = colorsRef.current;
 			const material = new THREE.MeshStandardMaterial({
-				color,
-				metalness: 0.35,
-				roughness: 0.3,
+				color: initial.color,
+				metalness: initial.metalness,
+				roughness: initial.roughness,
 			});
 			const mesh = new THREE.Mesh(geometry, material);
 			const scale = 1.55 / Math.max(width, height);
@@ -72,7 +80,7 @@ export default function Icon3DModel({
 			const key = new THREE.DirectionalLight(0xffffff, 2.4);
 			key.position.set(2, 3, 4);
 			scene.add(key);
-			const rim = new THREE.DirectionalLight(color, 1.6);
+			const rim = new THREE.DirectionalLight(initial.rimColor, 1.8);
 			rim.position.set(-3, -1, -2);
 			scene.add(rim);
 
@@ -99,8 +107,10 @@ export default function Icon3DModel({
 				renderer.render(scene, camera);
 			};
 			draw();
+			sceneRef.current = { material, rim, render: () => renderer.render(scene, camera) };
 
 			cleanup = () => {
+				sceneRef.current = null;
 				cancelAnimationFrame(frame);
 				geometry.dispose();
 				material.dispose();
@@ -113,7 +123,17 @@ export default function Icon3DModel({
 			disposed = true;
 			cleanup();
 		};
-	}, [icon, color, size, spinSeconds, reduceMotion, minWidth]);
+	}, [icon, size, spinSeconds, reduceMotion, minWidth]);
+
+	useEffect(() => {
+		const live = sceneRef.current;
+		if (!live) return;
+		live.material.color.set(color);
+		live.material.metalness = metalness;
+		live.material.roughness = roughness;
+		live.rim.color.set(rimColor);
+		live.render();
+	}, [color, rimColor, metalness, roughness]);
 
 	return (
 		<span

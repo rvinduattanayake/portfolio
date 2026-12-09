@@ -17,9 +17,9 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
-import Me4 from "@/public/image/me4.jpg";
+import Me4 from "@/public/image/me4.jpeg";
 import Me5 from "@/public/image/me5.jpg";
-import Me6 from "@/public/image/me6.jpeg";
+import Me6 from "@/public/image/me6.jpg";
 import Csr1 from "@/public/image/csr/csr-1.jpeg";
 import Csr2 from "@/public/image/csr/csr-2.jpg";
 import Csr3 from "@/public/image/csr/csr-3.jpg";
@@ -33,6 +33,8 @@ import Interact4 from "@/public/image/interact/int-4.jpg";
 import Interact5 from "@/public/image/interact/int-5.jpg";
 import Interact6 from "@/public/image/interact/int-6.jpg";
 import Cert1 from "@/public/image/certificate/cert-1.jpg";
+import Cert2 from "@/public/image/certificate/cert-2.jpeg";
+import Cert3 from "@/public/image/certificate/cert-3.jpeg";
 import Sil1 from "@/public/image/sil/sil-1.jpg";
 import Sil2 from "@/public/image/sil/sil-2.jpg";
 import Sil3 from "@/public/image/sil/sil-3.jpg";
@@ -46,6 +48,8 @@ import Cri5 from "@/public/image/cricket/cri-5.JPEG";
 import Cri6 from "@/public/image/cricket/cri-6.JPEG";
 import Cri7 from "@/public/image/cricket/cri-7.jpeg";
 import Cri8 from "@/public/image/cricket/cri-8.jpeg";
+import Cri9 from "@/public/image/cricket/cri-9.jpeg";
+import Cri10 from "@/public/image/cricket/cri-10.jpeg";
 import Cric1 from "@/public/image/cricket/cric-1.jpg";
 import Cric2 from "@/public/image/cricket/cric-2.jpg";
 import Cric3 from "@/public/image/cricket/cric-3.jpg";
@@ -222,13 +226,15 @@ export default function Education() {
 			period: "Feb 2025 - Nov 2026",
 			institution: "SLIIT City Uni",
 			subtitle: "Higher Diploma in Information Technology (HDIT)",
+			image: Me5,
 			description:
-				"Completed my Higher Diploma in Information Technology, building on the foundation from my Foundation Certificate and deepening my expertise in software engineering and systems development.",
+				"Completed my Higher Diploma in Information Technology, building on the foundation from my Foundation Certificate and deepening my expertise in programming and systems development.",
 		},
 		{
 			period: "Feb 2024 - Nov 2024",
 			institution: "SLIIT City Uni",
 			subtitle: "Foundation Certificate in Information Technology (FCIT)",
+			image: Me4,
 			description:
 				"Completed the Foundation Certificate in Information Technology (FCIT), covering Mathematics, Computer Systems, Programming, Application Software Development, Systems Analysis and Design, Project Management, and Academic & English Communication.",
 		},
@@ -236,6 +242,7 @@ export default function Education() {
 			period: "2008 - 2022",
 			institution: "St. Sylvester's College",
 			subtitle: "Primary & Secondary Education",
+			image: Me6,
 			description:
 				"Completed my primary and secondary education, building the foundational academic base that led into pursuing further studies in Information Technology.",
 		},
@@ -267,6 +274,7 @@ export default function Education() {
 				photos: [
 					{ src: Cri7, caption: "Batting out in the field at the Freshers Cricket Tournament 2026" },
 					{ src: Cri8, caption: "Our team, Kandy Strikers" },
+					{ src: Cri9, caption: "The ground from the pavilion at the Freshers Cricket Tournament 2026" },
 				],
 			},
 		],
@@ -301,6 +309,7 @@ export default function Education() {
 				photos: [
 					{ src: Cri5, caption: "Batting at the Annual Cricket Tournament 2025" },
 					{ src: Cri6, caption: "Fielding behind the batsman at the Annual Cricket Tournament 2025" },
+					{ src: Cri10, caption: "Fielding at the Annual Cricket Tournament 2025" },
 				],
 			},
 		],
@@ -353,6 +362,8 @@ export default function Education() {
 				color: "from-amber-400 to-yellow-600",
 				photos: [
 					{ src: Cert1, caption: "Receiving my certificate from the school principal at EXIMIOUS 2018" },
+					{ src: Cert2, caption: "My second-place certificate for cursive writing at EXIMIOUS '18" },
+					{ src: Cert3, caption: "A closer look at the EXIMIOUS '18 English Day certificate" },
 				],
 			},
 		],
@@ -459,52 +470,34 @@ export default function Education() {
 					whileInView={{ opacity: 1, y: 0 }}
 					viewport={{ once: true }}
 					transition={{ duration: 0.6 }}>
-					<div className="gap-4 mb-6 flex items-stretch md:h-[300px] xl:h-[400px]">
-						<div className="flex-[1] transition-all duration-300 ease-in-out hover:flex-[3] group">
-							<Image
-								src={Me5}
-								width={400}
-								height={225}
-								alt="Ravindu"
-								className="rounded-lg w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300 ease-in-out"
-							/>
-						</div>
-						<div className="flex-[1] transition-all duration-300 ease-in-out hover:flex-[3] group">
-							<Image
-								src={Me4}
-								width={400}
-								height={225}
-								alt="Ravindu"
-								className="rounded-lg w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300 ease-in-out"
-							/>
-						</div>
-						<div className="flex-[1] transition-all duration-300 ease-in-out hover:flex-[3] group">
-							<Image
-								src={Me6}
-								width={400}
-								height={225}
-								alt="Ravindu"
-								className="rounded-lg w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300 ease-in-out"
-							/>
-						</div>
-					</div>
 					<div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 						{educationHistory.map((edu, index) => (
-							<div
-								key={index}
-								className="border-l-2 border-gray-300 pl-4">
-								<div className="font-medium text-sm text-gray-500 mb-1">
-									{edu.period}
+							<div key={index} className="group flex flex-col">
+								{/* Photo sits directly above its own education entry */}
+								<div className="relative mb-4 h-[260px] md:h-[300px] xl:h-[400px] overflow-hidden rounded-lg">
+									<Image
+										src={edu.image}
+										fill
+										sizes="(max-width: 768px) 100vw, 33vw"
+										placeholder="blur"
+										alt={`Ravindu - ${edu.institution}, ${edu.subtitle}`}
+										className="object-cover object-[center_25%] grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500 ease-in-out"
+									/>
 								</div>
-								<h2 className="font-semibold text-xl">
-									{edu.institution}
-								</h2>
-								<h3 className="text-md font-normal mb-2">
-									{edu.subtitle}
-								</h3>
-								<p className="text-gray-600 text-justify title text-base">
-									{edu.description}
-								</p>
+								<div className="border-l-2 border-gray-300 pl-4">
+									<div className="font-medium text-sm text-gray-500 mb-1">
+										{edu.period}
+									</div>
+									<h2 className="font-semibold text-xl">
+										{edu.institution}
+									</h2>
+									<h3 className="text-md font-normal mb-2">
+										{edu.subtitle}
+									</h3>
+									<p className="text-gray-600 text-justify title text-base">
+										{edu.description}
+									</p>
+								</div>
 							</div>
 						))}
 					</div>
