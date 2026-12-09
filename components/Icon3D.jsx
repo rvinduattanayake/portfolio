@@ -6,7 +6,8 @@ import { motion } from "framer-motion";
 const DEPTH_LAYERS = 5;
 
 /**
- * Extruded 3D icon that spins on the parent's "hover" variant.
+ * Extruded 3D icon that spins on the parent's "hover" variant
+ * (or continuously when `spinAlways` is set).
  * Must be rendered inside a motion element that sets `initial="rest"`
  * and `whileHover="hover"`, with a CSS perspective.
  */
@@ -17,11 +18,16 @@ const Icon3D = ({
 	active = false,
 	reduceMotion = false,
 	sizeClass = "text-xl",
+	spinAlways = false,
 }) => {
+	const continuousSpin = spinAlways && !reduceMotion;
+
 	const variants = {
 		rest: { rotateY: 0, rotateX: 0, z: 0, scale: active ? 1.1 : 1 },
 		hover: reduceMotion
 			? { scale: 1.15 }
+			: continuousSpin
+			? { z: 12, scale: 1.2 }
 			: {
 					rotateY: [0, 360],
 					rotateX: [0, -15, 0],
@@ -31,7 +37,7 @@ const Icon3D = ({
 			  },
 	};
 
-	return (
+	const icon3d = (
 		<motion.span
 			variants={variants}
 			transition={{ type: "spring", stiffness: 260, damping: 18 }}
@@ -58,6 +64,19 @@ const Icon3D = ({
 					style={{ filter: `drop-shadow(0 0 6px ${glow})` }}
 				/>
 			</span>
+		</motion.span>
+	);
+
+	if (!continuousSpin) return icon3d;
+
+	// Continuous spin wrapper; the inner span still reacts to the parent's hover variants.
+	return (
+		<motion.span
+			animate={{ rotateY: 360 }}
+			transition={{ duration: 3, ease: "linear", repeat: Infinity }}
+			className="relative z-10 flex items-center justify-center"
+			style={{ transformStyle: "preserve-3d" }}>
+			{icon3d}
 		</motion.span>
 	);
 };
