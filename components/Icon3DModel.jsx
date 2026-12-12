@@ -3,9 +3,10 @@ import { useEffect, useRef } from "react";
 
 /**
  * A Font Awesome icon rendered as a solid, lit 3D model with three.js.
- * The glyph outline is extruded with bevelled edges and spins continuously
- * (or sits still at an angle when the visitor prefers reduced motion).
- * three.js is loaded on demand, so it stays out of the initial bundle.
+ * The glyph outline is extruded with bevelled edges. By default it sways gently
+ * from side to side so its face stays readable; `motion="spin"` turns it all the
+ * way round instead. It sits still at an angle when the visitor prefers reduced
+ * motion. three.js is loaded on demand, so it stays out of the initial bundle.
  */
 export default function Icon3DModel({
 	icon,
@@ -13,7 +14,11 @@ export default function Icon3DModel({
 	rimColor = color,
 	metalness = 0.35,
 	roughness = 0.3,
+	emissive = 0.2,
 	size = 40,
+	motion = "sway",
+	swayAngle = 0.5,
+	phase = 0,
 	spinSeconds = 4,
 	reduceMotion = false,
 	minWidth = 768,
@@ -21,12 +26,12 @@ export default function Icon3DModel({
 	const hostRef = useRef(null);
 	// Live three.js objects, so colour changes (e.g. a theme switch) don't rebuild the scene.
 	const sceneRef = useRef(null);
-	const colorsRef = useRef({ color, rimColor, metalness, roughness });
-	colorsRef.current = { color, rimColor, metalness, roughness };
+	const colorsRef = useRef({ color, rimColor, metalness, roughness, emissive });
+	colorsRef.current = { color, rimColor, metalness, roughness, emissive };
 
 	useEffect(() => {
 		const host = hostRef.current;
-		// The sidebar is hidden on small screens: don't spend a WebGL context there.
+		// Callers hidden on small screens pass minWidth so no WebGL context is spent there.
 		if (!host || !window.matchMedia(`(min-width: ${minWidth}px)`).matches)
 			return;
 
@@ -49,10 +54,10 @@ export default function Icon3DModel({
 			const shapes = svg.paths.flatMap((p) => SVGLoader.createShapes(p));
 
 			const geometry = new THREE.ExtrudeGeometry(shapes, {
-				depth: 90,
+				depth: 70,
 				bevelEnabled: true,
-				bevelThickness: 22,
-				bevelSize: 14,
+				bevelThickness: 16,
+				bevelSize: 10,
 				bevelSegments: 4,
 				curveSegments: 10,
 			});
@@ -63,16 +68,18 @@ export default function Icon3DModel({
 				color: initial.color,
 				metalness: initial.metalness,
 				roughness: initial.roughness,
+				emissive: initial.color,
+				emissiveIntensity: initial.emissive,
 			});
 			const mesh = new THREE.Mesh(geometry, material);
-			const scale = 1.55 / Math.max(width, height);
+			const scale = 1.75 / Math.max(width, height);
 			// SVG's y axis points down; flip it so the icon is upright.
 			mesh.scale.set(scale, -scale, scale);
 
 			const pivot = new THREE.Group();
 			pivot.add(mesh);
-			pivot.rotation.x = -0.18;
-			if (reduceMotion) pivot.rotation.y = -0.5;
+			pivot.rotation.x = -0.12;
+			if (reduceMotion) pivot.rotation.y = -0.3;
 
 			const scene = new THREE.Scene();
 			scene.add(pivot);
@@ -100,8 +107,12 @@ export default function Icon3DModel({
 			const clock = new THREE.Clock();
 			const draw = () => {
 				if (!reduceMotion) {
-					pivot.rotation.y +=
-						(clock.getDelta() * Math.PI * 2) / spinSeconds;
+					const t = clock.getElapsedTime();
+					pivot.rotation.y =
+						motion === "spin"
+							? (t * Math.PI * 2) / spinSeconds
+							: Math.sin((t * Math.PI * 2) / spinSeconds + phase) *
+							  swayAngle;
 					frame = requestAnimationFrame(draw);
 				}
 				renderer.render(scene, camera);
@@ -123,7 +134,7 @@ export default function Icon3DModel({
 			disposed = true;
 			cleanup();
 		};
-	}, [icon, size, spinSeconds, reduceMotion, minWidth]);
+	}, [icon, size, spinSeconds, reduceMotion, minWidth, motion, swayAngle, phase]);
 
 	useEffect(() => {
 		const live = sceneRef.current;
@@ -131,9 +142,11 @@ export default function Icon3DModel({
 		live.material.color.set(color);
 		live.material.metalness = metalness;
 		live.material.roughness = roughness;
+		live.material.emissive.set(color);
+		live.material.emissiveIntensity = emissive;
 		live.rim.color.set(rimColor);
 		live.render();
-	}, [color, rimColor, metalness, roughness]);
+	}, [color, rimColor, metalness, roughness, emissive]);
 
 	return (
 		<span

@@ -57,21 +57,21 @@ const NavItems = ({ isNavOpen, setIsNavOpen }) => {
 				variants={navVariant}
 				animate={isNavOpen ? "open" : "closed"}
 				initial={false}>
-				<div className="relative opacity-95 flex flex-col items-center space-x-8 min-h-[100vh] bg-gray-700 min-w-[100vw] ">
+				<div className="relative opacity-95 flex flex-col items-center space-x-8 min-h-[100vh] bg-gray-100 min-w-[100vw] ">
 					<div className="flex flex-col items-center space-y-8 my-auto mx-0 z-50">
 						{/* title */}
 						<motion.h1
 							variants={itemVariants}
 							animate={isNavOpen ? "open" : "closed"}
-							className="text-6xl font-bold text-white ">
+							className="text-6xl font-bold text-black ">
 							Menu
 						</motion.h1>
 						<Link href="/#home">
 							<div
-								className="text-2xl font-bold text-white"
+								className="text-2xl font-bold text-black"
 								onClick={handleItemClick}>
 								<motion.h2
-									className="text-white"
+									className="text-black"
 									variants={itemVariants}
 									animate={isNavOpen ? "open" : "closed"}
 									custom={0.1}>
@@ -82,9 +82,9 @@ const NavItems = ({ isNavOpen, setIsNavOpen }) => {
 						<Link href="/about">
 							<div
 								onClick={handleItemClick}
-								className="text-2xl font-bold text-white">
+								className="text-2xl font-bold text-black">
 								<motion.h2
-									className="text-white"
+									className="text-black"
 									variants={itemVariants}
 									animate={isNavOpen ? "open" : "closed"}
 									custom={0.2}>
@@ -95,9 +95,9 @@ const NavItems = ({ isNavOpen, setIsNavOpen }) => {
 						<Link href="/projects">
 							<div
 								onClick={handleItemClick}
-								className="text-2xl font-bold text-white">
+								className="text-2xl font-bold text-black">
 								<motion.h2
-									className="text-white"
+									className="text-black"
 									variants={itemVariants}
 									animate={isNavOpen ? "open" : "closed"}
 									custom={0.3}>
@@ -108,9 +108,9 @@ const NavItems = ({ isNavOpen, setIsNavOpen }) => {
 						<Link href="/#contact">
 							<div
 								onClick={handleItemClick}
-								className="text-2xl font-bold text-white">
+								className="text-2xl font-bold text-black">
 								<motion.h2
-									className="text-white"
+									className="text-black"
 									variants={itemVariants}
 									animate={isNavOpen ? "open" : "closed"}
 									custom={0.4}>
@@ -139,30 +139,27 @@ const Navbar = () => {
 				ref={navRef}
 				className={`navbar px-5 md:px-24 w-screen fixed transition-colors ease duration-500 ${
 					isNavOpen
-						? "backdrop-filter backdrop-blur-md bg-gray-700 bg-opacity-50"
+						? "backdrop-filter backdrop-blur-md bg-gray-100/50"
 						: "backdrop-filter backdrop-blur-md"
 				} inset-0  bg-opacity-50 flex flex-row justify-between items-center h-16 z-50 `}>
 				<div>
-					<h1
-						className={`text-2xl ml-2 md:ml-0 transition-colors ease duration-500 ${
-							isNavOpen ? "text-white" : ""
-						}`}>
+					<h1 className="text-2xl ml-2 md:ml-0 transition-colors ease duration-500">
 						Ravindu
 					</h1>
 				</div>
 				<div className="flex flex-row items-center gap-4">
-					<ThemeToggle className={isNavOpen ? "text-white" : ""} />
+					<ThemeToggle />
 					<button
 						aria-label={isNavOpen ? "Close menu" : "Open menu"}
 						className="burger button flex flex-col justify-center items-center space-y-1.5 "
 						onClick={toggleNav}>
 						<div
 							className={`w-10 h-1 bg-black rounded-full transition-all ease duration-300 ${
-								isNavOpen ? "rotate-45   bg-white translate-y-[2px]" : ""
+								isNavOpen ? "rotate-45 translate-y-[2px]" : ""
 							}`}></div>
 						<div
 							className={`w-10 h-1 bg-black rounded-full transition-all ease duration-300 ${
-								isNavOpen ? "-rotate-45 -translate-y-2 bg-white" : ""
+								isNavOpen ? "-rotate-45 -translate-y-2" : ""
 							}`}></div>
 					</button>
 				</div>

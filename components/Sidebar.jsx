@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import useIsDark from "@/components/useIsDark";
 import {
 	faHome,
 	faUser,
@@ -15,8 +16,6 @@ const navItems = [
 		name: "Home",
 		label: "Go to Home section",
 		anchor: "home",
-		face: "from-sky-300 to-blue-600",
-		color: "#38bdf8",
 		glow: "rgba(59,130,246,0.55)",
 	},
 	{
@@ -24,8 +23,6 @@ const navItems = [
 		name: "About Me",
 		label: "Go to About section",
 		anchor: "about",
-		face: "from-emerald-300 to-teal-600",
-		color: "#34d399",
 		glow: "rgba(20,184,166,0.55)",
 	},
 	{
@@ -33,8 +30,6 @@ const navItems = [
 		name: "My Projects",
 		label: "Go to Projects section",
 		anchor: "projects",
-		face: "from-amber-200 to-orange-500",
-		color: "#fbbf24",
 		glow: "rgba(249,115,22,0.55)",
 	},
 	{
@@ -42,37 +37,22 @@ const navItems = [
 		name: "Get in Touch",
 		label: "Go to Contact section",
 		anchor: "contact",
-		face: "from-fuchsia-300 to-purple-600",
-		color: "#e879f9",
 		glow: "rgba(168,85,247,0.55)",
 	},
 ];
 
-// Solid icon finishes that contrast with the sidebar in each theme. The sidebar is
-// dark grey in light mode and light grey in dark mode, so the icons flip with it.
-const ICON_FINISH = {
-	light: { color: "#e5e7eb", metalness: 0.45, roughness: 0.25 }, // silver on dark grey
-	dark: { color: "#3a3f48", metalness: 0.45, roughness: 0.32 }, // graphite on light grey
+// Each icon gets its own bright, saturated colour so it reads at a glance on the
+// sidebar in both themes (dark grey in light mode, light grey in dark mode).
+// Dark mode uses slightly deeper shades so they don't wash out on light grey.
+const ICON_COLORS = {
+	light: ["#60a5fa", "#34d399", "#fbbf24", "#e879f9"],
+	dark: ["#2563eb", "#059669", "#d97706", "#a21caf"],
 };
-
-// Tracks the .dark class the theme toggle puts on <html>.
-function useIsDark() {
-	const [isDark, setIsDark] = useState(false);
-	useEffect(() => {
-		const html = document.documentElement;
-		const update = () => setIsDark(html.classList.contains("dark"));
-		update();
-		const observer = new MutationObserver(update);
-		observer.observe(html, { attributes: true, attributeFilter: ["class"] });
-		return () => observer.disconnect();
-	}, []);
-	return isDark;
-}
 
 const Sidebar = () => {
 	const [activeIndex, setActiveIndex] = useState(0);
 	const reduceMotion = useReducedMotion();
-	const finish = ICON_FINISH[useIsDark() ? "dark" : "light"];
+	const colors = ICON_COLORS[useIsDark() ? "dark" : "light"];
 
 	useEffect(() => {
 		const sections = navItems
@@ -131,7 +111,7 @@ const Sidebar = () => {
 									/>
 								)}
 
-								{/* Glowing 3D tile that appears behind the icon on hover */}
+								{/* Glowing 3D tile (neutral, so the coloured icon stands out) on hover */}
 								<motion.span
 									aria-hidden="true"
 									variants={{
@@ -143,13 +123,13 @@ const Sidebar = () => {
 										},
 									}}
 									transition={{ duration: 0.25 }}
-									className={`absolute inset-0 rounded-xl bg-gradient-to-br ${item.face}`}
+									className="absolute inset-0 rounded-xl bg-gray-900"
 									style={{
 										boxShadow: `0 4px 0 rgba(0,0,0,0.35), 0 8px 18px ${item.glow}`,
 									}}
 								/>
 
-								{/* Solid 3D model of the icon, spinning all the time */}
+								{/* Solid 3D model of the icon, gently swaying so its face stays visible */}
 								<motion.span
 									variants={{
 										rest: { scale: active ? 1.1 : 1 },
@@ -162,16 +142,19 @@ const Sidebar = () => {
 									}}
 									className="relative z-10 flex"
 									style={{
-										filter: "drop-shadow(0 3px 4px rgba(0,0,0,0.45))",
+										filter: "drop-shadow(0 2px 3px rgba(0,0,0,0.5))",
 									}}>
 									<Icon3DModel
 										icon={item.icon}
-										color={finish.color}
-										metalness={finish.metalness}
-										roughness={finish.roughness}
-										rimColor={item.color}
+										color={colors[index]}
+										rimColor="#ffffff"
+										metalness={0.1}
+										roughness={0.4}
+										emissive={0.25}
 										size={40}
+										phase={index * 0.8}
 										reduceMotion={reduceMotion}
+										minWidth={768}
 									/>
 								</motion.span>
 
