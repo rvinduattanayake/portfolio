@@ -1,26 +1,32 @@
-# Ravindu Portfolio
+# Ravindu Attanayake — Portfolio
 
-![visitor badge](https://visitor-badge.laobi.icu/badge?page_id=aleph-discord-bot.visitor-badge)
+![visitor badge](https://visitor-badge.laobi.icu/badge?page_id=rvinduattanayake.portfolio)
 
-Personal portfolio website built with Next.js 15, featuring Framer Motion animations and Tailwind CSS. The site showcases projects from a JSON data source and structured SEO.
+Personal portfolio of Ravindu Attanayake, a Computer Science undergraduate interested in full-stack web development. Built with Next.js 15, Tailwind CSS, Framer Motion and three.js.
 
-![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
+**Live site:** https://portfolio-liart-six-63.vercel.app
+
+![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white) ![Three.js](https://img.shields.io/badge/three.js-black?style=for-the-badge&logo=three.js&logoColor=white)
 
 ## Features
 
-- **Fullpage Scrolling** — Section-based navigation on the home page with sidebar active indicator
-- **Smooth Page Transitions** — Fade + scale animation between routes via Framer Motion
-- **Scroll Animations** — Staggered entrance animations on skills, experience, and project sections
-- **Dynamic Project Data** — Projects loaded from a JSON file with category filtering and detail pages
-- **Skeleton & Blur Loading** — Project images load with blur placeholder and skeleton overlay
-- **SEO** — Per-page metadata, OpenGraph tags, and JSON-LD Person structured data
-- **Responsive** — Scales smoothly across browser zoom levels (100%–150%)
+- **Light & dark theme** — Toggle in the navbar, remembers your choice and follows the system setting on first visit
+- **3D icons** — Sidebar and contact links rendered as lit, extruded 3D models with three.js (loaded on demand)
+- **Section navigation** — Full-height home sections with a sidebar that highlights the section in view
+- **Projects from JSON** — Projects loaded from `json/data.json`, filterable by category, each with its own detail page and image gallery
+- **Achievements & activities timeline** — Grouped by year on the About page, with a photo lightbox (keyboard navigable)
+- **Downloadable CV** — One click from the home page
+- **Motion that respects preferences** — Scroll and hover animations, toned down for visitors who prefer reduced motion
+- **SEO** — Per-page metadata, OpenGraph tags, JSON-LD Person data and a generated sitemap
+- **Responsive** — Works on phones, tablets and desktops
 
 ## Tech Stack
 
-- **Framework:** Next.js 15 (App Router)
-- **Styling:** Tailwind CSS
+- **Framework:** Next.js 15 (App Router), React 19
+- **Styling:** Tailwind CSS 4
 - **Animations:** Framer Motion
+- **3D:** three.js
+- **Icons:** Font Awesome, React Icons
 - **Fonts:** Poppins, Jost (self-hosted via next/font)
 - **Analytics:** Vercel Analytics
 - **Deployment:** Vercel
@@ -35,8 +41,8 @@ Personal portfolio website built with Next.js 15, featuring Framer Motion animat
 ### Installation
 
 ```bash
-git clone https://github.com/Alvalens/Alvalens-porto-2-nextJs.git
-cd Alvalens-porto-2-nextJs
+git clone https://github.com/rvinduattanayake/portfolio.git
+cd portfolio
 pnpm install
 ```
 
@@ -49,7 +55,7 @@ pnpm dev
 ### Production Build
 
 ```bash
-pnpm build
+pnpm build   # also regenerates public/sitemap.xml and robots.txt
 pnpm start
 ```
 
@@ -57,56 +63,54 @@ pnpm start
 
 ```
 app/
-├── layout.jsx          # Root layout (Navbar, Analytics, JSON-LD)
-├── globals.css         # Global styles and Tailwind
-├── (root)/             # Home page with full-height scroll sections
+├── layout.jsx          # Root layout (Navbar, theme script, Analytics, JSON-LD)
+├── globals.css         # Global styles, Tailwind and dark-theme colours
+├── (root)/             # Home page with full-height sections
 │   ├── layout.jsx      # Sidebar
-│   └── page.jsx        # Hero, About, Projects, Contact sections
+│   └── page.jsx        # Hero, About, Projects and Contact sections
 ├── about/              # About page
-│   └── components/     # Skills, Experience, Education, Quote
-├── projects/           # Projects listing with filtering
-│   ├── [slug]/         # Dynamic project detail pages
-│   └── archive/        # Full project archive
-components/             # Shared UI (Navbar, Sidebar, Footer, Button, etc.)
-json/data.json          # Project data source
-public/image/           # Static images
+│   └── components/     # About, Skills, Education & achievements, Quote
+├── projects/           # Projects listing with category filter
+│   ├── [slug]/         # Project detail pages
+│   └── archive/        # All projects
+components/             # Shared UI (Navbar, Sidebar, ThemeToggle, Icon3DModel, Footer ...)
+json/data.json          # Project data
+public/                 # Images, video, CV and generated sitemap
 ```
 
 ## Pages
 
 ### Home
 
-Introduction with full-height scroll sections — Hero, About preview, Projects preview, and Contact with social links. Includes a scroll indicator on first load.
+Introduction with full-height sections: hero with CV download, About preview, Projects preview (with a looping video) and Get in Touch with 3D social links.
 
 ### About
 
-Detailed bio, skills with category filtering, work experience timeline, education
+Bio, skills and tools, education, achievements and extra-curricular activities.
 
 ### Projects
 
-Filterable project grid (Web, AI/ML, Other). Each project links to a detail page with full description, tech stack, links, and image gallery.
+Project grid filtered by category (Web Development, Research & Data Analysis). Each project opens a detail page with description, tech stack, links and screenshots.
 
 ### Contact
 
-Email and social links (GitHub, Instagram, LinkedIn, Discord).
+Email, GitHub, LinkedIn and Discord.
 
-## Customization
+## Editing Content
 
-### Project Data
+- **Projects:** add or edit entries in `json/data.json`. Set `"show": true` to list a project; put its images under `public/image/projects/`.
+- **Education, achievements and activities:** edit `app/about/components/education.jsx`.
+- **Skills:** edit `app/about/components/skills/skills.jsx`.
+- **CV:** replace `public/docs/cv.pdf`.
+- **Site URL:** update `app/layout.jsx` and `next-sitemap.config.js` (or set `NEXT_PUBLIC_SITE_URL`).
 
-Edit `json/data.json` to add or modify projects. See [CLAUDE.md](CLAUDE.md) for the data schema.
+## Credits
 
-## Contributing
-
-Contributions are welcome! If you find any issues or have suggestions, feel free to open an issue or submit a pull request.
-
-## Inspiration
-
-- [frans.my.id](https://www.frans.my.id/)
-- [kuon-yagi-portfolio](https://kuon-yagi-portfolio.netlify.app/)
+Based on the open-source portfolio template [Alvalens-porto-2-nextJs](https://github.com/Alvalens/Alvalens-porto-2-nextJs) by Alvalen Shafelbilyunazra, which was inspired by [frans.my.id](https://www.frans.my.id/) and [kuon-yagi-portfolio](https://kuon-yagi-portfolio.netlify.app/).
 
 ## License
 
 This project is licensed under the GPL-3.0 License — see the [LICENSE](LICENSE) file for details.
 
-Copyright (C) 2025 Alvalen Shafelbilyunazra
+Copyright (C) 2025 Alvalen Shafelbilyunazra (original template)
+Modifications copyright (C) 2026 Ravindu Attanayake

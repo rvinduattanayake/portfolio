@@ -10,7 +10,7 @@ import Link from "next/link";
 
 // components
 import Button from "@/components/Button";
-import Me from "@/public/image/alvalen-front.jpeg";
+import Me from "@/public/image/ravindu-front.jpeg";
 import MeAbout from "@/public/image/me2.jpeg";
 import Setup from "@/public/image/setup.jpeg";
 import ProjectsClip from "@/components/ProjectsClip";
