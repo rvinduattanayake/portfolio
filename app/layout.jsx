@@ -24,14 +24,14 @@ const jost = Jost({
 });
 
 export const metadata = {
-	metadataBase: new URL("https://www.alvalens.my.id"),
+	metadataBase: new URL("https://portfolio-liart-six-63.vercel.app"),
 	title: "Ravindu | Portfolio",
 
 	description:
 		"Ravindu, a Computer Science undergraduate with a strong interest in full-stack web development.",
 
 	author: "Ravindu Attanayake",
-	siteUrl: "https://www.alvalens.my.id",
+	siteUrl: "https://portfolio-liart-six-63.vercel.app",
 	applicationName: "Ravindu",
 
 	keywords: [
@@ -43,7 +43,7 @@ export const metadata = {
 
 	openGraph: {
 		type: "website",
-		url: "https://www.alvalens.my.id",
+		url: "https://portfolio-liart-six-63.vercel.app",
 		title: "Ravindu | Portfolio",
 		siteName: "Ravindu | Portfolio",
 		description: "My name is Ravindu. This is my portfolio website.",
@@ -62,7 +62,7 @@ const jsonLd = {
 	"@context": "https://schema.org",
 	"@type": "Person",
 	name: "Ravindu Attanayake",
-	url: "https://www.alvalens.my.id",
+	url: "https://portfolio-liart-six-63.vercel.app",
 	jobTitle: "Computer Science Undergraduate",
 	sameAs: [
 		"https://github.com/rvinduattanayake",
