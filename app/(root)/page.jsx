@@ -16,7 +16,8 @@ import Setup from "@/public/image/setup.jpeg";
 import ProjectsClip from "@/components/ProjectsClip";
 import Hr from "@/components/Hr";
 // icons
-import Icon3D from "@/components/Icon3D";
+import Icon3DModel from "@/components/Icon3DModel";
+import useIsDark from "@/components/useIsDark";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { faDiscord } from "@fortawesome/free-brands-svg-icons";
@@ -30,8 +31,8 @@ const contactLinks = [
 		label: "Send email",
 		href: "mailto:rvinduattanayake@gmail.com?subject=Hello&body=Hello Ravindu,",
 		external: false,
-		face: "from-rose-300 to-red-600",
-		depth: "text-red-900",
+		// Icon colour on the dark circle (light theme) / light circle (dark theme)
+		color: { light: "#f87171", dark: "#dc2626" },
 		glow: "rgba(239,68,68,0.55)",
 	},
 	{
@@ -40,8 +41,8 @@ const contactLinks = [
 		label: "GitHub profile",
 		href: "https://github.com/rvinduattanayake",
 		external: true,
-		face: "from-gray-400 to-gray-900",
-		depth: "text-black",
+		// Icon colour on the dark circle (light theme) / light circle (dark theme)
+		color: { light: "#f3f4f6", dark: "#1f2937" },
 		glow: "rgba(156,163,175,0.6)",
 	},
 	{
@@ -50,8 +51,8 @@ const contactLinks = [
 		label: "LinkedIn profile",
 		href: "https://www.linkedin.com/in/ravindu02",
 		external: true,
-		face: "from-sky-300 to-blue-700",
-		depth: "text-blue-950",
+		// Icon colour on the dark circle (light theme) / light circle (dark theme)
+		color: { light: "#3b9cff", dark: "#0a66c2" },
 		glow: "rgba(37,99,235,0.55)",
 	},
 	{
@@ -60,13 +61,13 @@ const contactLinks = [
 		label: "Discord profile",
 		href: "https://discord.com/users/1536077830612590632",
 		external: true,
-		face: "from-indigo-300 to-indigo-600",
-		depth: "text-indigo-950",
+		// Icon colour on the dark circle (light theme) / light circle (dark theme)
+		color: { light: "#8891ff", dark: "#5865f2" },
 		glow: "rgba(99,102,241,0.55)",
 	},
 ];
 
-function ContactIcon3D({ link, reduceMotion, spinDelay }) {
+function ContactIcon3D({ link, reduceMotion, phase, isDark }) {
 	return (
 		<motion.a
 			href={link.href}
@@ -82,7 +83,7 @@ function ContactIcon3D({ link, reduceMotion, spinDelay }) {
 			whileTap={{ scale: 0.9 }}
 			className="relative flex justify-center items-center bg-gray-700 w-14 h-14 rounded-full outline-none"
 			style={{ perspective: 500 }}>
-			{/* Glowing 3D disc that appears behind the icon on hover */}
+			{/* Glowing 3D disc (neutral, so the coloured icon stands out) on hover */}
 			<motion.span
 				aria-hidden="true"
 				variants={{
@@ -94,21 +95,31 @@ function ContactIcon3D({ link, reduceMotion, spinDelay }) {
 					},
 				}}
 				transition={{ duration: 0.25 }}
-				className={`absolute inset-0 rounded-full bg-gradient-to-br ${link.face}`}
+				className="absolute inset-0 rounded-full bg-gray-900"
 				style={{
 					boxShadow: `0 5px 0 rgba(0,0,0,0.35), 0 10px 22px ${link.glow}`,
 				}}
 			/>
 
-			<Icon3D
-				icon={link.icon}
-				depth={link.depth}
-				glow={link.glow}
-				reduceMotion={reduceMotion}
-				sizeClass="text-3xl"
-				spinAlways
-				spinDelay={spinDelay}
-			/>
+			{/* Solid 3D model of the icon, same style as the sidebar */}
+			<motion.span
+				variants={{ rest: { scale: 1 }, hover: { scale: 1.15 } }}
+				transition={{ type: "spring", stiffness: 260, damping: 18 }}
+				className="relative z-10 flex"
+				style={{ filter: "drop-shadow(0 2px 3px rgba(0,0,0,0.5))" }}>
+				<Icon3DModel
+					icon={link.icon}
+					color={link.color[isDark ? "dark" : "light"]}
+					rimColor="#ffffff"
+					metalness={0.1}
+					roughness={0.4}
+					emissive={0.25}
+					size={44}
+					phase={phase}
+					reduceMotion={reduceMotion}
+					minWidth={0}
+				/>
+			</motion.span>
 
 			{/* Name tooltip */}
 			<motion.span
@@ -154,6 +165,7 @@ function ScrollIndicator() {
 
 const MyPage = () => {
 	const reduceMotion = useReducedMotion();
+	const isDark = useIsDark();
 	return (
 		<>
 			<section id="home" className="section">
@@ -467,7 +479,8 @@ const MyPage = () => {
 									<ContactIcon3D
 										link={link}
 										reduceMotion={reduceMotion}
-										spinDelay={index * 0.3}
+										phase={index * 0.8}
+										isDark={isDark}
 									/>
 								</motion.div>
 							))}

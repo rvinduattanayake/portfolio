@@ -5,8 +5,6 @@ import {
 	faHandHoldingHeart,
 	faPersonWalking,
 	faMedal,
-	faDharmachakra,
-	faPalette,
 	faBaseballBatBall,
 	faUserShield,
 	faStar,
@@ -35,12 +33,6 @@ import Interact6 from "@/public/image/interact/int-6.jpg";
 import Cert1 from "@/public/image/certificate/cert-1.jpg";
 import Cert2 from "@/public/image/certificate/cert-2.jpeg";
 import Cert3 from "@/public/image/certificate/cert-3.jpeg";
-import Sil1 from "@/public/image/sil/sil-1.jpg";
-import Sil2 from "@/public/image/sil/sil-2.jpg";
-import Sil3 from "@/public/image/sil/sil-3.jpg";
-import Paint1 from "@/public/image/painting/paint-1.JPG";
-import Paint2 from "@/public/image/painting/paint-2.JPG";
-import Paint3 from "@/public/image/painting/paint-3.jpg";
 import Cri1 from "@/public/image/cricket/cri-1.jpg";
 import Cri2 from "@/public/image/cricket/cri-2.jpg";
 import Cri3 from "@/public/image/cricket/cri-3.jpg";
@@ -250,6 +242,13 @@ export default function Education() {
 	const achievementsByYear = {
 		2026: [
 			{
+				icon: faGraduationCap,
+				title: "Completed Higher Diploma in IT",
+				subtitle: "Higher Diploma in Information Technology (HDIT) - SLIIT City Uni",
+				date: "Nov 2026",
+				color: "from-yellow-400 to-orange-500",
+			},
+			{
 				icon: faHandHoldingHeart,
 				title: "Group Leader - CSR IT Day 2026",
 				subtitle: "Led team Helping Hands at Malagane Maha Vidyalaya, Wariyapola, and conducted an interactive session on IoT & the Smart World (smart homes, smart cities and a quiz). Professional Skills Module - SLIIT City Uni",
@@ -279,26 +278,6 @@ export default function Education() {
 			},
 		],
 		2025: [
-			{
-				icon: faGraduationCap,
-				title: "Completed First Year of HDIT",
-				subtitle: "Higher Diploma in Information Technology (HDIT) - SLIIT City Uni",
-				date: "2025",
-				color: "from-yellow-400 to-orange-500",
-			},
-			{
-				icon: faPalette,
-				activity: true,
-				title: "Participant - ArtScape 2025",
-				subtitle: "Actively participated in the ArtScape painting event organized by SLIIT Uni, Kurunegala Center",
-				date: "2025",
-				color: "from-pink-400 to-rose-600",
-				photos: [
-					{ src: Paint1, caption: "Painting a coconut shell at ArtScape 2025" },
-					{ src: Paint2, caption: "With fellow participants at ArtScape 2025" },
-					{ src: Paint3, caption: "Painted coconut shells from ArtScape 2025" },
-				],
-			},
 			{
 				icon: faBaseballBatBall,
 				activity: true,
@@ -396,19 +375,6 @@ export default function Education() {
 			},
 		],
 		2016: [
-			{
-				icon: faDharmachakra,
-				activity: true,
-				title: "Participant - Wesak Buddhist Perahera",
-				subtitle: "Actively participated in the Buddhist Perahera conducted by St. Sylvester's College to celebrate Wesak",
-				date: "2016",
-				color: "from-orange-400 to-red-500",
-				photos: [
-					{ src: Sil1, caption: "Taking part in the college Wesak Perahera" },
-					{ src: Sil2, caption: "Carrying Buddhist flags with fellow students at the Wesak Perahera" },
-					{ src: Sil3, caption: "Buddhist flags decorating the college for Wesak" },
-				],
-			},
 			{
 				icon: faUserShield,
 				title: "Member - Junior Prefects' Guild",
