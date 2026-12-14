@@ -4,7 +4,6 @@ import {
 	faGraduationCap,
 	faHandHoldingHeart,
 	faPersonWalking,
-	faMedal,
 	faBaseballBatBall,
 	faUserShield,
 	faStar,
@@ -20,34 +19,19 @@ import Me5 from "@/public/image/me5.jpg";
 import Me6 from "@/public/image/me6.jpg";
 import Csr1 from "@/public/image/csr/csr-1.jpeg";
 import Csr2 from "@/public/image/csr/csr-2.jpg";
-import Csr3 from "@/public/image/csr/csr-3.jpg";
 import Csr4 from "@/public/image/csr/csr-4.jpg";
-import Csr5 from "@/public/image/csr/csr-5.jpg";
-import Csr6 from "@/public/image/csr/csr-6.jpg";
 import Interact1 from "@/public/image/interact/int-1.jpg";
-import Interact2 from "@/public/image/interact/int-2.jpg";
 import Interact3 from "@/public/image/interact/int-3.jpg";
 import Interact4 from "@/public/image/interact/int-4.jpg";
-import Interact5 from "@/public/image/interact/int-5.jpg";
-import Interact6 from "@/public/image/interact/int-6.jpg";
-import Cert1 from "@/public/image/certificate/cert-1.jpg";
-import Cert2 from "@/public/image/certificate/cert-2.jpeg";
-import Cert3 from "@/public/image/certificate/cert-3.jpeg";
 import Cri1 from "@/public/image/cricket/cri-1.jpg";
 import Cri2 from "@/public/image/cricket/cri-2.jpg";
 import Cri3 from "@/public/image/cricket/cri-3.jpg";
 import Cri5 from "@/public/image/cricket/cri-5.JPEG";
 import Cri6 from "@/public/image/cricket/cri-6.JPEG";
-import Cri7 from "@/public/image/cricket/cri-7.jpeg";
-import Cri8 from "@/public/image/cricket/cri-8.jpeg";
-import Cri9 from "@/public/image/cricket/cri-9.jpeg";
 import Cri10 from "@/public/image/cricket/cri-10.jpeg";
 import Cric1 from "@/public/image/cricket/cric-1.jpg";
-import Cric2 from "@/public/image/cricket/cric-2.jpg";
-import Cric3 from "@/public/image/cricket/cric-3.jpg";
 import C1 from "@/public/image/cricket/c-1.jpg";
 import C3 from "@/public/image/cricket/c-3.jpg";
-import C5 from "@/public/image/cricket/c-5.jpg";
 
 function Wrapper({ children }) {
 	return (
@@ -257,23 +241,7 @@ export default function Education() {
 				photos: [
 					{ src: Csr1, caption: "Team Helping Hands" },
 					{ src: Csr2, caption: "My session on IoT & the Smart World" },
-					{ src: Csr3, caption: "Interactive IoT & Smart World session" },
 					{ src: Csr4, caption: "Distributing gifts to the school children" },
-					{ src: Csr5, caption: "Delivering the Vote of Thanks" },
-					{ src: Csr6, caption: "Malagane Maha Vidyalaya, Wariyapola" },
-				],
-			},
-			{
-				icon: faBaseballBatBall,
-				activity: true,
-				title: "Player - SLIIT Freshers Cricket Tournament 2026",
-				subtitle: "Played for our team Kandy Strikers in the SLIIT Freshers Cricket Tournament 2026, organized by SLIIT Kandy Uni",
-				date: "2026",
-				color: "from-green-400 to-emerald-600",
-				photos: [
-					{ src: Cri7, caption: "Batting out in the field at the Freshers Cricket Tournament 2026" },
-					{ src: Cri8, caption: "Our team, Kandy Strikers" },
-					{ src: Cri9, caption: "The ground from the pavilion at the Freshers Cricket Tournament 2026" },
 				],
 			},
 		],
@@ -324,27 +292,12 @@ export default function Education() {
 				color: "from-orange-400 to-amber-600",
 				photos: [
 					{ src: Cric1, caption: "Batting at BLAZE Battle 2023" },
-					{ src: Cric2, caption: "Batting at BLAZE Battle 2023" },
-					{ src: Cric3, caption: "With my batting partner at BLAZE Battle 2023" },
 					{ src: C1, caption: "Bowling at BLAZE Battle 2023" },
 					{ src: C3, caption: "Bowling at BLAZE Battle 2023" },
-					{ src: C5, caption: "Bowling at BLAZE Battle 2023" },
 				],
 			},
 		],
 		2018: [
-			{
-				icon: faMedal,
-				title: "2nd Place - Cursive Writing, EXIMIOUS 2018",
-				subtitle: "Won second place in the cursive writing competition at EXIMIOUS 2018, the English Day competitions of St. Sylvester's College",
-				date: "2018",
-				color: "from-amber-400 to-yellow-600",
-				photos: [
-					{ src: Cert1, caption: "Receiving my certificate from the school principal at EXIMIOUS 2018" },
-					{ src: Cert2, caption: "My second-place certificate for cursive writing at EXIMIOUS '18" },
-					{ src: Cert3, caption: "A closer look at the EXIMIOUS '18 English Day certificate" },
-				],
-			},
 		],
 		2017: [
 			{
@@ -360,25 +313,12 @@ export default function Education() {
 					{ src: Interact4, caption: "Holding the Interact Club banner at the Walk of Fame 2017" },
 				],
 			},
-			{
-				icon: faHandHoldingHeart,
-				activity: true,
-				title: "Participant - Interact Club Installation Ceremony",
-				subtitle: "Actively participated in the installation ceremony of the Interact Club of St. Sylvester's College",
-				date: "2017",
-				color: "from-purple-400 to-pink-600",
-				photos: [
-					{ src: Interact2, caption: "At the Interact Club installation ceremony" },
-					{ src: Interact5, caption: "Dressed for the Interact Club installation ceremony" },
-					{ src: Interact6, caption: "With a fellow Interactor at the installation ceremony" },
-				],
-			},
 		],
 		2016: [
 			{
 				icon: faUserShield,
-				title: "Member - Junior Prefects' Guild",
-				subtitle: "Served as a member of the Junior Prefects' Guild of St. Sylvester's College, Kandy, contributing to student leadership and school responsibilities",
+				title: "Junior Prefect - Junior Prefects' Guild",
+				subtitle: "Served as a Junior Prefect in the Junior Prefects' Guild of St. Sylvester's College, Kandy, contributing to student leadership and school responsibilities",
 				date: "2016",
 				color: "from-blue-400 to-indigo-600",
 			},

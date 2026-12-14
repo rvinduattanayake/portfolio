@@ -41,18 +41,20 @@ const navItems = [
 	},
 ];
 
-// Each icon gets its own bright, saturated colour so it reads at a glance on the
-// sidebar in both themes (dark grey in light mode, light grey in dark mode).
-// Dark mode uses slightly deeper shades so they don't wash out on light grey.
-const ICON_COLORS = {
-	light: ["#60a5fa", "#34d399", "#fbbf24", "#e879f9"],
-	dark: ["#2563eb", "#059669", "#d97706", "#a21caf"],
+// Deep, dark colours that sit with the site's monochrome look.
+const ICON_COLORS = ["#1e3a8a", "#065f46", "#92400e", "#581c87"];
+
+// Dark icons need a faint light outline on the dark grey background (light theme);
+// on the light grey background (dark theme) a soft shadow is enough.
+export const ICON_GLOW = {
+	light: "drop-shadow(0 0 1.5px rgba(255,255,255,0.9)) drop-shadow(0 0 5px rgba(255,255,255,0.35))",
+	dark: "drop-shadow(0 2px 3px rgba(0,0,0,0.35))",
 };
 
 const Sidebar = () => {
 	const [activeIndex, setActiveIndex] = useState(0);
 	const reduceMotion = useReducedMotion();
-	const colors = ICON_COLORS[useIsDark() ? "dark" : "light"];
+	const glow = ICON_GLOW[useIsDark() ? "dark" : "light"];
 
 	useEffect(() => {
 		const sections = navItems
@@ -111,7 +113,7 @@ const Sidebar = () => {
 									/>
 								)}
 
-								{/* Glowing 3D tile (neutral, so the coloured icon stands out) on hover */}
+								{/* White 3D tile on hover, so the dark icon stands out */}
 								<motion.span
 									aria-hidden="true"
 									variants={{
@@ -123,13 +125,13 @@ const Sidebar = () => {
 										},
 									}}
 									transition={{ duration: 0.25 }}
-									className="absolute inset-0 rounded-xl bg-gray-900"
+									className="theme-fixed absolute inset-0 rounded-xl bg-white"
 									style={{
 										boxShadow: `0 4px 0 rgba(0,0,0,0.35), 0 8px 18px ${item.glow}`,
 									}}
 								/>
 
-								{/* Solid 3D model of the icon, gently swaying so its face stays visible */}
+								{/* Solid 3D model of the icon, spinning all the time */}
 								<motion.span
 									variants={{
 										rest: { scale: active ? 1.1 : 1 },
@@ -142,15 +144,16 @@ const Sidebar = () => {
 									}}
 									className="relative z-10 flex"
 									style={{
-										filter: "drop-shadow(0 2px 3px rgba(0,0,0,0.5))",
+										filter: glow,
 									}}>
 									<Icon3DModel
 										icon={item.icon}
-										color={colors[index]}
+										color={ICON_COLORS[index]}
 										rimColor="#ffffff"
-										metalness={0.1}
-										roughness={0.4}
-										emissive={0.25}
+										metalness={0.35}
+										roughness={0.35}
+										emissive={0.08}
+										motion="spin"
 										size={40}
 										phase={index * 0.8}
 										reduceMotion={reduceMotion}

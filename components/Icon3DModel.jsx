@@ -110,7 +110,7 @@ export default function Icon3DModel({
 					const t = clock.getElapsedTime();
 					pivot.rotation.y =
 						motion === "spin"
-							? (t * Math.PI * 2) / spinSeconds
+							? (t * Math.PI * 2) / spinSeconds + phase
 							: Math.sin((t * Math.PI * 2) / spinSeconds + phase) *
 							  swayAngle;
 					frame = requestAnimationFrame(draw);
