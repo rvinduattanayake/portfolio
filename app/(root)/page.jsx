@@ -18,6 +18,7 @@ import Hr from "@/components/Hr";
 // icons
 import Icon3DModel from "@/components/Icon3DModel";
 import useIsDark from "@/components/useIsDark";
+import { ICON_GLOW } from "@/components/Sidebar";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { faDiscord } from "@fortawesome/free-brands-svg-icons";
@@ -31,8 +32,7 @@ const contactLinks = [
 		label: "Send email",
 		href: "mailto:rvinduattanayake@gmail.com?subject=Hello&body=Hello Ravindu,",
 		external: false,
-		// Icon colour on the dark circle (light theme) / light circle (dark theme)
-		color: { light: "#f87171", dark: "#dc2626" },
+		color: "#991b1b",
 		glow: "rgba(239,68,68,0.55)",
 	},
 	{
@@ -41,8 +41,7 @@ const contactLinks = [
 		label: "GitHub profile",
 		href: "https://github.com/rvinduattanayake",
 		external: true,
-		// Icon colour on the dark circle (light theme) / light circle (dark theme)
-		color: { light: "#f3f4f6", dark: "#1f2937" },
+		color: "#111827",
 		glow: "rgba(156,163,175,0.6)",
 	},
 	{
@@ -51,8 +50,7 @@ const contactLinks = [
 		label: "LinkedIn profile",
 		href: "https://www.linkedin.com/in/ravindu02",
 		external: true,
-		// Icon colour on the dark circle (light theme) / light circle (dark theme)
-		color: { light: "#3b9cff", dark: "#0a66c2" },
+		color: "#0a4a8f",
 		glow: "rgba(37,99,235,0.55)",
 	},
 	{
@@ -61,8 +59,7 @@ const contactLinks = [
 		label: "Discord profile",
 		href: "https://discord.com/users/1536077830612590632",
 		external: true,
-		// Icon colour on the dark circle (light theme) / light circle (dark theme)
-		color: { light: "#8891ff", dark: "#5865f2" },
+		color: "#3730a3",
 		glow: "rgba(99,102,241,0.55)",
 	},
 ];
@@ -83,7 +80,7 @@ function ContactIcon3D({ link, reduceMotion, phase, isDark }) {
 			whileTap={{ scale: 0.9 }}
 			className="relative flex justify-center items-center bg-gray-700 w-14 h-14 rounded-full outline-none"
 			style={{ perspective: 500 }}>
-			{/* Glowing 3D disc (neutral, so the coloured icon stands out) on hover */}
+			{/* White 3D disc on hover, so the dark icon stands out */}
 			<motion.span
 				aria-hidden="true"
 				variants={{
@@ -95,7 +92,7 @@ function ContactIcon3D({ link, reduceMotion, phase, isDark }) {
 					},
 				}}
 				transition={{ duration: 0.25 }}
-				className="absolute inset-0 rounded-full bg-gray-900"
+				className="theme-fixed absolute inset-0 rounded-full bg-white"
 				style={{
 					boxShadow: `0 5px 0 rgba(0,0,0,0.35), 0 10px 22px ${link.glow}`,
 				}}
@@ -106,14 +103,15 @@ function ContactIcon3D({ link, reduceMotion, phase, isDark }) {
 				variants={{ rest: { scale: 1 }, hover: { scale: 1.15 } }}
 				transition={{ type: "spring", stiffness: 260, damping: 18 }}
 				className="relative z-10 flex"
-				style={{ filter: "drop-shadow(0 2px 3px rgba(0,0,0,0.5))" }}>
+				style={{ filter: ICON_GLOW[isDark ? "dark" : "light"] }}>
 				<Icon3DModel
 					icon={link.icon}
-					color={link.color[isDark ? "dark" : "light"]}
+					color={link.color}
 					rimColor="#ffffff"
-					metalness={0.1}
-					roughness={0.4}
-					emissive={0.25}
+					metalness={0.35}
+					roughness={0.35}
+					emissive={0.08}
+					motion="spin"
 					size={44}
 					phase={phase}
 					reduceMotion={reduceMotion}

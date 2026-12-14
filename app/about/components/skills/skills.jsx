@@ -1,142 +1,78 @@
 "use client";
-import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
-import { CodepenIcon, MonitorIcon, ShieldIcon, ChartIcon } from "./icons";
+import { motion } from "framer-motion";
 import { TechIcon } from "@/components/TechIcon";
 
-// Only what I have used in my projects. highlight: true marks the main skills.
-const skillCategories = {
-	web: {
-		title: "Web Development",
-		icon: CodepenIcon,
-		description: "Building modern, responsive web applications",
-		// Walawwa Rockside, Outfit Clothing, Black Forge
-		languages: [
-			{ name: "React", highlight: true },
-			{ name: "TypeScript", highlight: false },
-			{ name: "JavaScript", highlight: false },
-			{ name: "PHP", highlight: true },
-			{ name: "MySQL", highlight: true },
-			{ name: "HTML", highlight: false },
-			{ name: "CSS", highlight: false },
-			{ name: "Tailwind CSS", highlight: false },
-			{ name: "Bootstrap", highlight: false },
-			{ name: "jQuery", highlight: false },
-			{ name: "AJAX / JSON", highlight: false },
-			{ name: "REST APIs", highlight: false },
-		],
-		tools: ["Git", "GitHub", "VS Code", "XAMPP", "phpMyAdmin"],
-	},
-	software: {
-		title: "Software Development",
-		icon: MonitorIcon,
-		description: "Desktop and web applications with Java and .NET",
-		// S M Chemicals Management System, Library Management System
-		languages: [
-			{ name: "Java", highlight: true },
-			{ name: "Java Swing", highlight: false },
-			{ name: "JDBC", highlight: false },
-			{ name: "C#", highlight: true },
-			{ name: "ASP.NET Core MVC", highlight: false },
-			{ name: ".NET 8", highlight: false },
-			{ name: "SQLite", highlight: false },
-			{ name: "MySQL", highlight: false },
-			{ name: "MVC Architecture", highlight: false },
-			{ name: "OOP", highlight: false },
-		],
-		tools: ["NetBeans", "VS Code", "Git", "GitHub", "Trello"],
-	},
-	security: {
-		title: "Information Security",
-		icon: ShieldIcon,
-		description: "Protecting data with access control and encryption",
-		// Walawwa Rockside Customer Information Security System
-		languages: [
-			{ name: "Security Assessment", highlight: true },
-			{ name: "Role-Based Access Control", highlight: true },
-			{ name: "AES-256-GCM Encryption", highlight: false },
-			{ name: "Data Masking", highlight: false },
-			{ name: "Audit Logging", highlight: false },
-			{ name: "Login Throttling", highlight: false },
-			{ name: "Session Timeout", highlight: false },
-			{ name: "CSRF Protection", highlight: false },
-			{ name: "Password Hashing", highlight: false },
-		],
-		tools: ["PHP", "MySQL", "XAMPP"],
-	},
-	data: {
-		title: "Data Analysis",
-		icon: ChartIcon,
-		description: "Collecting, analysing and presenting data",
-		// Diet, Physical Activity & Academic Performance research
-		languages: [
-			{ name: "R", highlight: true },
-			{ name: "Descriptive Statistics", highlight: false },
-			{ name: "Hypothesis Testing", highlight: false },
-			{ name: "One-Sample T-Test", highlight: false },
-			{ name: "Chi-Square Test", highlight: false },
-			{ name: "Survey Design", highlight: false },
-			{ name: "Data Visualisation", highlight: false },
-		],
-		tools: ["RStudio", "Google Forms", "Microsoft Excel"],
-	},
-};
+// Everything I have used in my projects, in one list. highlight: true marks the main skills.
+const techStack = [
+	// Web development (Walawwa Rockside, Outfit Clothing, Black Forge)
+	{ name: "React", highlight: true },
+	{ name: "TypeScript", highlight: false },
+	{ name: "JavaScript", highlight: false },
+	{ name: "PHP", highlight: true },
+	{ name: "MySQL", highlight: true },
+	{ name: "HTML", highlight: false },
+	{ name: "CSS", highlight: false },
+	{ name: "Tailwind CSS", highlight: false },
+	{ name: "Bootstrap", highlight: false },
+	{ name: "jQuery", highlight: false },
+	{ name: "AJAX / JSON", highlight: false },
+	{ name: "REST APIs", highlight: false },
+	// Software development (S M Chemicals, Library Management System)
+	{ name: "Java", highlight: true },
+	{ name: "Java Swing", highlight: false },
+	{ name: "JDBC", highlight: false },
+	{ name: "C#", highlight: true },
+	{ name: "ASP.NET Core MVC", highlight: false },
+	{ name: ".NET 8", highlight: false },
+	{ name: "SQLite", highlight: false },
+	{ name: "MVC Architecture", highlight: false },
+	{ name: "OOP", highlight: false },
+	// Information security (Walawwa Rockside)
+	{ name: "Security Assessment", highlight: true },
+	{ name: "Role-Based Access Control", highlight: true },
+	{ name: "AES-256-GCM Encryption", highlight: false },
+	{ name: "Data Masking", highlight: false },
+	{ name: "Audit Logging", highlight: false },
+	{ name: "Login Throttling", highlight: false },
+	{ name: "Session Timeout", highlight: false },
+	{ name: "CSRF Protection", highlight: false },
+	{ name: "Password Hashing", highlight: false },
+	// Data analysis (Diet, Physical Activity & Academic Performance research)
+	{ name: "R", highlight: true },
+	{ name: "Descriptive Statistics", highlight: false },
+	{ name: "Hypothesis Testing", highlight: false },
+	{ name: "One-Sample T-Test", highlight: false },
+	{ name: "Chi-Square Test", highlight: false },
+	{ name: "Survey Design", highlight: false },
+	{ name: "Data Visualisation", highlight: false },
+];
 
-function SkillCard({ skill, isSelected, onClick }) {
-	const Icon = skill.icon;
+const tools = [
+	"Git",
+	"GitHub",
+	"VS Code",
+	"NetBeans",
+	"XAMPP",
+	"phpMyAdmin",
+	"RStudio",
+	"Trello",
+	"Google Forms",
+	"Microsoft Excel",
+];
 
-	return (
-		<motion.div
-			onClick={onClick}
-			className={`relative cursor-pointer group p-6 rounded-2xl border transition-all duration-300 ${
-				isSelected
-					? "bg-white/20 border-black border-2 shadow-lg"
-					: "bg-white/10 border-gray-300/20 hover:bg-white/20 hover:border-gray-300/30"
-			}`}
-			whileHover={{ scale: 1.03 }}
-			whileTap={{ scale: 0.97 }}
-			initial={{ opacity: 0, y: 20 }}
-			animate={{ opacity: 1, y: 0 }}
-			transition={{ duration: 0.3 }}>
-			{/* Glow effect - removed for selected state */}
-			{!isSelected && (
-				<div className="absolute inset-0 rounded-2xl transition-opacity duration-300 opacity-0 group-hover:opacity-50 bg-gradient-to-r from-gray-400/20 to-gray-600/20 blur-xl" />
-			)}
-
-			<div className="relative z-10 flex flex-col items-center text-center space-y-4">
-				<div
-					className={`p-4 rounded-xl transition-all duration-300 ${
-						isSelected ? "bg-white/30" : "bg-white/10 group-hover:bg-white/20"
-					}`}>
-					<Icon className="w-8 h-8 text-black" />
-				</div>
-				<div>
-					<h3 className="font-semibold text-black text-lg mb-2">
-						{skill.title}
-					</h3>
-					<p className="text-gray-600 text-sm leading-relaxed">
-						{skill.description}
-					</p>
-				</div>
-			</div>
-		</motion.div>
-	);
-}
 const tagVariants = {
   hidden: { opacity: 0, scale: 0.8 },
   show: { opacity: 1, scale: 1 },
 };
 
-function SkillDetails({ selectedSkill }) {
-  if (!selectedSkill) return null;
-
+function SkillDetails() {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
       transition={{ duration: 0.5 }}
-      className="mt-12 space-y-8"
+      className="space-y-8"
     >
       {/* Languages & Frameworks Section */}
       <motion.div
@@ -149,13 +85,12 @@ function SkillDetails({ selectedSkill }) {
           Technology Stack
         </h3>
         <motion.div
-          key={selectedSkill.title}
           className="flex flex-wrap justify-center gap-3"
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.04, delayChildren: 0.1 } } }}
           initial="hidden"
           animate="show"
         >
-          {selectedSkill.languages.map((skill) => (
+          {techStack.map((skill) => (
             <motion.span
               key={skill.name}
               variants={tagVariants}
@@ -189,13 +124,12 @@ function SkillDetails({ selectedSkill }) {
           Infrastructure & Tools
         </h3>
         <motion.div
-          key={selectedSkill.title + "-tools"}
           className="flex flex-wrap justify-center gap-3"
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.04, delayChildren: 0.1 } } }}
           initial="hidden"
           animate="show"
         >
-          {selectedSkill.tools.map((tool) => (
+          {tools.map((tool) => (
             <motion.span
               key={tool}
               variants={tagVariants}
@@ -214,7 +148,6 @@ function SkillDetails({ selectedSkill }) {
 }
 
 export default function Skills() {
-	const [selectedCategory, setSelectedCategory] = useState("web");
 	return (
 		<div className="relative">
 			<div className="mx-auto container px-6 py-20">
@@ -222,37 +155,17 @@ export default function Skills() {
 					initial={{ opacity: 0, y: -20 }}
 					whileInView={{ opacity: 1, y: 0 }}
 					transition={{ duration: 0.6 }}
-					className="text-center space-y-4 mb-16">
+					className="text-center space-y-4 mb-12">
 					<h2 className="text-5xl font-bold bg-gradient-to-r from-black to-gray-600 bg-clip-text text-transparent">
 						Skills & Expertise
 					</h2>
 					<p className="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed">
-						Explore my technical skills across different domains. Click on any
-						category to see the specific technologies and tools I work with.
+						The technologies and tools I have used across my web, software,
+						security and data analysis projects.
 					</p>
 				</motion.div>
 
-				{/* Skill Categories Grid */}
-				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-					{Object.entries(skillCategories).map(([key, skill], index) => (
-						<motion.div
-							key={key}
-							initial={{ opacity: 0, y: 20 }}
-							whileInView={{ opacity: 1, y: 0 }}
-							transition={{ delay: index * 0.1 }}>
-							<SkillCard
-								skill={skill}
-								isSelected={selectedCategory === key}
-								onClick={() => setSelectedCategory(key)}
-							/>
-						</motion.div>
-					))}
-				</div>
-
-				{/* Skill Details */}
-				<AnimatePresence mode="wait">
-					<SkillDetails selectedSkill={skillCategories[selectedCategory]} />
-				</AnimatePresence>
+				<SkillDetails />
 			</div>
 		</div>
 	);
