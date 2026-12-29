@@ -79,6 +79,50 @@
     },
     {
       "show": true,
+      "title": "National Digital Identity (NDI) System",
+      "desc": [
+        "A group project for the Emerging Technologies and Frameworks module, completed as the final project in Year 1, Semester 2. As a team we built a web prototype for digital ID registration in Sri Lanka, where citizens apply online and track their application, and administrators review and manage the records.",
+        "My part was the citizen search and Add Citizen pages. Admins can search by NDI ID, first name, last name, date of birth, email, phone or occupation, and matching records appear in a table without reloading the page. The Add Citizen form checks required fields and shows a clear message if something goes wrong, such as an email that is already registered. I connected both pages to the REST API with jQuery AJAX.",
+        "My teammates built the other parts, including citizen sign-up and login, the online application form, status tracking and the admin dashboard. The system runs on Node.js and Express, with MongoDB storing the records.",
+        "This is a student prototype and is not affiliated with the Government of Sri Lanka. All records in the screenshots are made up."
+      ],
+      "year": "2025",
+      "preview": "",
+      "code": "",
+      "thumbnail": "/image/projects/web/ndi-system/ndi-thumbnail.jpg",
+      "images": [
+        "/image/projects/web/ndi-system/ndi-1-search.jpg",
+        "/image/projects/web/ndi-system/ndi-2-add-citizen.jpg",
+        "/image/projects/web/ndi-system/ndi-3-dashboard.jpg",
+        "/image/projects/web/ndi-system/ndi-4-registration.jpg",
+        "/image/projects/web/ndi-system/ndi-5-status.jpg",
+        "/image/projects/web/ndi-system/ndi-6-login.jpg"
+      ],
+      "captions": [
+        "My work: citizen search, with seven search options and results in a table that links to each record.",
+        "My work: the Add Citizen form, which saves a new record through the REST API.",
+        "Built by my team: the admin dashboard, with application totals and actions to edit, change status or delete.",
+        "Built by my team: the online application form for citizens, labelled in English, Sinhala and Tamil.",
+        "Built by my team: citizens check their application status using their Application ID.",
+        "Built by my team: the citizen login and sign-up page."
+      ],
+      "tech": [
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "JavaScript",
+        "jQuery",
+        "Bootstrap 5",
+        "HTML",
+        "CSS"
+      ],
+      "slug": "national-digital-identity-system",
+      "category": [
+        1
+      ]
+    },
+    {
+      "show": true,
       "title": "Outfit Clothing",
       "desc": [
         "A PHP + MySQL e-commerce web application for an online clothing store, built to run on XAMPP (Apache + MySQL). Developed for the Web Application Module, the site lets shoppers browse Men, Women, Kids, and Accessories categories, search for products, and manage a cart and account.",
