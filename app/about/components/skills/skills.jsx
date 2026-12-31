@@ -4,12 +4,15 @@ import { TechIcon } from "@/components/TechIcon";
 
 // Everything I have used in my projects, in one list. highlight: true marks the main skills.
 const techStack = [
-	// Web development (Walawwa Rockside, Outfit Clothing, Black Forge)
+	// Web development (Walawwa Rockside, NDI System, Outfit Clothing, Black Forge)
 	{ name: "React", highlight: true },
 	{ name: "TypeScript", highlight: false },
 	{ name: "JavaScript", highlight: false },
 	{ name: "PHP", highlight: true },
 	{ name: "MySQL", highlight: true },
+	{ name: "Node.js", highlight: false },
+	{ name: "Express", highlight: false },
+	{ name: "MongoDB", highlight: false },
 	{ name: "HTML", highlight: false },
 	{ name: "CSS", highlight: false },
 	{ name: "Tailwind CSS", highlight: false },
@@ -31,18 +34,10 @@ const techStack = [
 	{ name: "Security Assessment", highlight: true },
 	{ name: "Role-Based Access Control", highlight: true },
 	{ name: "AES-256-GCM Encryption", highlight: false },
-	{ name: "Data Masking", highlight: false },
-	{ name: "Audit Logging", highlight: false },
-	{ name: "Login Throttling", highlight: false },
-	{ name: "Session Timeout", highlight: false },
-	{ name: "CSRF Protection", highlight: false },
-	{ name: "Password Hashing", highlight: false },
 	// Data analysis (Diet, Physical Activity & Academic Performance research)
 	{ name: "R", highlight: true },
 	{ name: "Descriptive Statistics", highlight: false },
 	{ name: "Hypothesis Testing", highlight: false },
-	{ name: "One-Sample T-Test", highlight: false },
-	{ name: "Chi-Square Test", highlight: false },
 	{ name: "Survey Design", highlight: false },
 	{ name: "Data Visualisation", highlight: false },
 ];
