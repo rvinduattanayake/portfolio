@@ -171,12 +171,13 @@
         "/image/projects/web/black-forge/black-forge-06-about-achievements.jpg",
         "/image/projects/web/black-forge/black-forge-07-home.jpg",
         "/image/projects/web/black-forge/black-forge-08-home-dishes.jpg",
-        "/image/projects/web/black-forge/black-forge-09-menu.jpg",
-        "/image/projects/web/black-forge/black-forge-10-special-offers.jpg",
-        "/image/projects/web/black-forge/black-forge-11-reservations.jpg",
-        "/image/projects/web/black-forge/black-forge-12-contact.jpg",
-        "/image/projects/web/black-forge/black-forge-13-cart.jpg",
-        "/image/projects/web/black-forge/black-forge-14-dark-mode.jpg"
+        "/image/projects/web/black-forge/black-forge-09-home-gallery.jpg",
+        "/image/projects/web/black-forge/black-forge-10-menu.jpg",
+        "/image/projects/web/black-forge/black-forge-11-special-offers.jpg",
+        "/image/projects/web/black-forge/black-forge-12-reservations.jpg",
+        "/image/projects/web/black-forge/black-forge-13-contact.jpg",
+        "/image/projects/web/black-forge/black-forge-14-cart.jpg",
+        "/image/projects/web/black-forge/black-forge-15-dark-mode.jpg"
       ],
       "captions": [
         "My work: the About Us page, opening with a full-width banner.",
@@ -187,6 +188,7 @@
         "My work: customer testimonials and the animated achievement counters.",
         "Built by my team: the Home page.",
         "Built by my team: featured dishes and customer reviews on the Home page.",
+        "Built by my team: the photo gallery on the Home page.",
         "Built by my team: the Menu page. LKR prices were added in a later update.",
         "Built by my team: the special offers. The Add to Cart buttons were added in a later update.",
         "Built by my team: the table reservation form.",
