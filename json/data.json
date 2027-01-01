@@ -153,27 +153,44 @@
       "show": true,
       "title": "Black Forge Restaurant – About Us Page",
       "desc": [
-        "A group project for the Emerging Technologies and Frameworks module, built to learn the basics of front-end frameworks. As a team we created a website for Black Forge, a fictional restaurant, and each member built one page. My part was the About Us page.",
+        "A group project for the Emerging Technologies and Frameworks module in Year 1, Semester 2 (2025), made for a weekly demonstration and built to learn the basics of front-end frameworks. As a team we created a website for Black Forge, a fictional restaurant, and each member built one page. My part was the About Us page.",
         "I used Bootstrap 5 for the responsive layout, navbar, image carousel and cards. I used jQuery for the interactive parts: fade-in sections on scroll, animated statistics counters, a back-to-top button and hover effects.",
-        "The image slider, chef profiles and customer testimonials are loaded from JSON data with jQuery AJAX and built from templates, so the content is kept separate from the layout."
+        "The image slider, chef profiles and customer testimonials are loaded from JSON data with jQuery AJAX and built from templates, so the content is kept separate from the layout.",
+        "The site was updated after the module with a shared navbar and footer, dark mode, a cart that works on every page and LKR prices."
       ],
       "year": "2025",
       "preview": "",
-      "code": "https://github.com/rvinduattanayake/black-forge-about-us",
+      "code": "https://github.com/rvinduattanayake/black-forge/tree/site-updates",
       "thumbnail": "/image/projects/web/black-forge/black-forge-thumbnail.jpg",
       "images": [
-        "/image/projects/web/black-forge/black-forge-1-hero.jpg",
-        "/image/projects/web/black-forge/black-forge-2-story.jpg",
-        "/image/projects/web/black-forge/black-forge-3-team.jpg",
-        "/image/projects/web/black-forge/black-forge-4-testimonials.jpg",
-        "/image/projects/web/black-forge/black-forge-5-achievements.jpg"
+        "/image/projects/web/black-forge/black-forge-01-about-banner.jpg",
+        "/image/projects/web/black-forge/black-forge-02-about-story.jpg",
+        "/image/projects/web/black-forge/black-forge-03-about-vision.jpg",
+        "/image/projects/web/black-forge/black-forge-04-about-chefs.jpg",
+        "/image/projects/web/black-forge/black-forge-05-about-achievements.jpg",
+        "/image/projects/web/black-forge/black-forge-06-home.jpg",
+        "/image/projects/web/black-forge/black-forge-07-home-dishes.jpg",
+        "/image/projects/web/black-forge/black-forge-08-menu.jpg",
+        "/image/projects/web/black-forge/black-forge-09-special-offers.jpg",
+        "/image/projects/web/black-forge/black-forge-10-reservations.jpg",
+        "/image/projects/web/black-forge/black-forge-11-contact.jpg",
+        "/image/projects/web/black-forge/black-forge-12-cart.jpg",
+        "/image/projects/web/black-forge/black-forge-13-dark-mode.jpg"
       ],
       "captions": [
-        "The About Us banner with the Bootstrap navbar",
-        "Our Story section, followed by the image carousel",
-        "Founder profile and chef cards, loaded from JSON with jQuery AJAX",
-        "Careers card and customer testimonials with star ratings",
-        "Achievements with animated counters, and the footer"
+        "My work: the About Us page, opening with a full-width banner.",
+        "My work: Our Story, followed by the image slider.",
+        "My work: Our Vision and the founder profile.",
+        "My work: chef cards loaded from JSON with jQuery AJAX, and the careers card.",
+        "My work: customer testimonials and the animated achievement counters.",
+        "Built by my team: the Home page.",
+        "Built by my team: featured dishes and customer reviews on the Home page.",
+        "Built by my team: the Menu page. LKR prices were added in a later update.",
+        "Built by my team: the special offers. The Add to Cart buttons were added in a later update.",
+        "Built by my team: the table reservation form.",
+        "Built by my team: the Contact page, with a message form and opening hours.",
+        "Later update: the cart panel, which keeps its items across pages.",
+        "Later update: dark mode, available on every page."
       ],
       "tech": [
         "HTML5",
