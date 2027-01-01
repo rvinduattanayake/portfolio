@@ -133,7 +133,22 @@
       "code": "https://github.com/rvinduattanayake/Outfit-Clothing",
       "thumbnail": "/image/projects/web/outfit-clothing/outfit-clothing-thumbnail.jpg",
       "images": [
-        "/image/projects/web/outfit-clothing/outfit-clothing-thumbnail.jpg"
+        "/image/projects/web/outfit-clothing/outfit-clothing-1-home.jpg",
+        "/image/projects/web/outfit-clothing/outfit-clothing-2-women.jpg",
+        "/image/projects/web/outfit-clothing/outfit-clothing-3-details.jpg",
+        "/image/projects/web/outfit-clothing/outfit-clothing-4-offers.jpg",
+        "/image/projects/web/outfit-clothing/outfit-clothing-5-cart.jpg",
+        "/image/projects/web/outfit-clothing/outfit-clothing-6-profile.jpg",
+        "/image/projects/web/outfit-clothing/outfit-clothing-7-products.jpg"
+      ],
+      "captions": [
+        "The home page, with search, cart, account and a dark mode toggle in the navbar",
+        "The Women category, with products loaded from the MySQL database",
+        "Product details, with size and quantity options and related products",
+        "Special Offers, listing the products that have a discount set by the admin",
+        "The shopping cart, with quantity controls and a running subtotal",
+        "The customer profile, with order history and answers from the store (demo account)",
+        "Admin product management: add, edit, discount and delete products"
       ],
       "tech": [
         "PHP",
